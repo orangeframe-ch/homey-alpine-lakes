@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "title": "Alpesøer",
+    "paired": "Forbundne søer",
+    "empty": "Ingen forbundne søer endnu. Tilføj en enhed for at starte.",
+    "refresh": "Opdater",
+    "swimmable": "Badevenlig",
+    "cold": "Kold",
+    "threshold": "Tærskel",
+    "disclaimer": "Temperaturerne stammer fra videnskabelige simuleringer og er vejledende — tjek altid lokale sikkerhedsanvisninger før badning."
+  }
+}

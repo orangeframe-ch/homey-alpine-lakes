@@ -1,0 +1,3 @@
+Verfolgen Sie die Wassertemperatur von über 80 Seen im Alpenraum — Schweiz, Frankreich, Italien, Österreich, Deutschland und Slowenien. Lassen Sie sich benachrichtigen, wenn Ihr Lieblingssee badetauglich wird, wieder abkühlt oder sich die Temperatur im Tagesverlauf spürbar ändert.
+
+Basierend auf den wissenschaftlichen Seesimulationen von Eawag (Alplakes). Kein Konto, keine Gebühren, keine Cloud-Abhängigkeit. Koppeln Sie ein Gerät pro See, setzen Sie Ihre Badeschwelle und lassen Sie Ihre Flows den Rest erledigen. Die Temperaturen sind Richtwerte aus Simulationen — prüfen Sie vor dem Baden stets die örtlichen Sicherheitshinweise.

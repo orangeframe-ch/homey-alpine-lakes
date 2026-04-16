@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "title": "Alpenseen",
+    "paired": "Gekoppelte Seen",
+    "empty": "Noch keine Seen gekoppelt. Fügen Sie ein Gerät hinzu für eine Dashboard-Kachel.",
+    "refresh": "Jetzt aktualisieren",
+    "swimmable": "Badetauglich",
+    "cold": "Kalt",
+    "threshold": "Schwelle",
+    "shore": "Ufer",
+    "shoreCentre": "Seemitte",
+    "primary": {
+      "title": "Hauptsee",
+      "enable": "Hauptsee verfolgen ohne Gerät zu koppeln",
+      "mode": "Quelle",
+      "mode.auto": "Automatisch (nächster zur Homey-Position)",
+      "mode.slug": "Aus Katalog wählen",
+      "mode.coords": "Koordinaten",
+      "lake": "See",
+      "lat": "Breitengrad",
+      "lon": "Längengrad",
+      "threshold": "Badetauglich-Schwelle (°C)",
+      "depth": "Tiefe (m)",
+      "save": "Speichern",
+      "inactive": "Hauptüberwachung deaktiviert"
+    },
+    "disclaimer": "Die Temperaturen stammen aus wissenschaftlichen Simulationen und sind Richtwerte — prüfen Sie vor dem Baden stets die örtlichen Sicherheitshinweise."
+  }
+}

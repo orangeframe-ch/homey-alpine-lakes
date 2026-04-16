@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Water temperature",
+    "nl": "Watertemperatuur",
+    "de": "Wassertemperatur",
+    "fr": "Température de l'eau",
+    "it": "Temperatura acqua",
+    "sv": "Vattentemperatur",
+    "no": "Vanntemperatur",
+    "es": "Temperatura del agua",
+    "da": "Vandtemperatur",
+    "pl": "Temperatura wody",
+    "ru": "Температура воды",
+    "ko": "수온",
+    "ar": "درجة حرارة الماء"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "units": { "en": "°C" },
+  "decimals": 1,
+  "icon": "/assets/water-temperature.svg"
+}

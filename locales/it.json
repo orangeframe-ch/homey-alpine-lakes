@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "title": "Laghi alpini",
+    "paired": "Laghi associati",
+    "empty": "Nessun lago associato. Aggiungi un dispositivo per iniziare.",
+    "refresh": "Aggiorna",
+    "swimmable": "Balneabile",
+    "cold": "Freddo",
+    "threshold": "Soglia",
+    "shore": "Riva",
+    "shoreCentre": "Centro del lago",
+    "disclaimer": "Le temperature provengono da simulazioni scientifiche e sono indicative — consulta sempre le avvertenze di sicurezza locali prima di fare il bagno."
+  }
+}

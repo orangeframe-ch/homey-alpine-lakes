@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "title": "Alpine Lakes",
+    "paired": "Paired lakes",
+    "empty": "No paired lakes yet. Pair a device for a dashboard tile.",
+    "refresh": "Refresh now",
+    "swimmable": "Swimmable",
+    "cold": "Cold",
+    "threshold": "Threshold",
+    "shore": "Shore",
+    "shoreCentre": "Lake centre",
+    "disclaimer": "Temperatures come from scientific simulations and are indicative — always check local safety notices before swimming.",
+    "primary": {
+      "title": "Primary lake",
+      "enable": "Monitor a primary lake without pairing a device",
+      "mode": "Source",
+      "mode.auto": "Auto (nearest to Homey location)",
+      "mode.slug": "Pick from catalogue",
+      "mode.coords": "Coordinates",
+      "lake": "Lake",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "threshold": "Swimmable threshold (°C)",
+      "depth": "Depth (m)",
+      "save": "Save",
+      "inactive": "Primary monitoring disabled"
+    }
+  }
+}

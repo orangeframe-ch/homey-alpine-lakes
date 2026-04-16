@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "title": "Jeziora alpejskie",
+    "paired": "Sparowane jeziora",
+    "empty": "Brak sparowanych jezior. Dodaj urządzenie, aby rozpocząć.",
+    "refresh": "Odśwież",
+    "swimmable": "Nadaje się do kąpieli",
+    "cold": "Zimno",
+    "threshold": "Próg",
+    "disclaimer": "Temperatury pochodzą z symulacji naukowych i mają charakter orientacyjny — zawsze sprawdź lokalne zasady bezpieczeństwa przed kąpielą."
+  }
+}

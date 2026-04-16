@@ -1,0 +1,3 @@
+Volg de watertemperatuur van meer dan 80 meren in de Alpen — Zwitserland, Frankrijk, Italië, Oostenrijk, Duitsland en Slovenië. Ontvang meldingen wanneer je favoriete meer geschikt wordt om te zwemmen, weer afkoelt, of als de temperatuur over de dag merkbaar verandert.
+
+Aangedreven door de wetenschappelijke meersimulaties van Eawag (Alplakes). Geen account, geen abonnement, geen cloudafhankelijkheid. Koppel één apparaat per meer, stel je zwemdrempel in en laat je flows het werk doen. De temperaturen zijn indicatieve simulatiedata — raadpleeg altijd lokale veiligheidsinformatie voordat je gaat zwemmen.

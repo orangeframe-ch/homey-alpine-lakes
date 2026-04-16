@@ -1,0 +1,3 @@
+Suivez la température de l'eau de plus de 80 lacs dans les Alpes — Suisse, France, Italie, Autriche, Allemagne et Slovénie. Recevez une notification lorsque votre lac préféré devient baignable, lorsqu'il refroidit, ou lorsque la température varie de manière notable au cours de la journée.
+
+Basé sur les simulations scientifiques Alplakes de l'Eawag. Pas de compte, pas d'abonnement, pas de dépendance au cloud. Appairez un appareil par lac, définissez votre seuil de baignade et laissez vos flows faire le travail. Les températures sont issues de simulations et sont indicatives — consultez toujours les consignes de sécurité locales avant de vous baigner.

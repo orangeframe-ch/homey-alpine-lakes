@@ -1,0 +1,1014 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.alpinelakes",
+  "version": "0.1.1",
+  "compatibility": ">=12.1.0",
+  "platforms": [
+    "local"
+  ],
+  "sdk": 3,
+  "brandColor": "#0E7FB8",
+  "homepage": "https://github.com/orangeframe-ch/homey-alpine-lakes",
+  "support": "https://github.com/orangeframe-ch/homey-alpine-lakes/issues",
+  "name": {
+    "en": "Alpine Lakes",
+    "nl": "Alpenmeren",
+    "de": "Alpenseen",
+    "fr": "Lacs alpins",
+    "it": "Laghi alpini",
+    "sv": "Alpsjöar",
+    "no": "Alpesjøer",
+    "es": "Lagos alpinos",
+    "da": "Alpesøer",
+    "pl": "Jeziora alpejskie",
+    "ru": "Альпийские озёра",
+    "ko": "알프스 호수",
+    "ar": "بحيرات الألب"
+  },
+  "description": {
+    "en": "Live lake temperatures and swim conditions across the Alps, powered by Eawag simulations",
+    "nl": "Actuele watertemperaturen en zwemcondities in de Alpen, op basis van Eawag-simulaties",
+    "de": "Aktuelle Seetemperaturen und Badebedingungen im Alpenraum, basierend auf Eawag-Simulationen",
+    "fr": "Températures et conditions de baignade en direct dans les lacs alpins, basées sur les simulations Eawag",
+    "it": "Temperature dei laghi e condizioni di balneazione sulle Alpi, basate sulle simulazioni Eawag",
+    "sv": "Aktuella sjötemperaturer och badförhållanden i Alperna, baserat på Eawag-simuleringar",
+    "no": "Aktuelle sjøtemperaturer og badeforhold i Alpene, basert på Eawag-simuleringer",
+    "es": "Temperaturas y condiciones de baño en directo en los lagos alpinos, con simulaciones Eawag",
+    "da": "Aktuelle søtemperaturer og badeforhold i Alperne, baseret på Eawag-simuleringer",
+    "pl": "Temperatury jezior i warunki kąpielowe w Alpach, na podstawie symulacji Eawag",
+    "ru": "Актуальные температуры озёр и условия купания в Альпах на основе симуляций Eawag",
+    "ko": "Eawag 시뮬레이션 기반 알프스 호수의 실시간 수온과 수영 조건",
+    "ar": "درجات حرارة بحيرات الألب وظروف السباحة المباشرة، استنادًا إلى محاكاة Eawag"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "tags": {
+    "en": [
+      "lake",
+      "swim",
+      "temperature",
+      "Alps",
+      "Eawag",
+      "Alplakes",
+      "water"
+    ],
+    "nl": [
+      "meer",
+      "zwemmen",
+      "temperatuur",
+      "Alpen",
+      "Eawag",
+      "Alplakes",
+      "water"
+    ],
+    "de": [
+      "See",
+      "baden",
+      "Temperatur",
+      "Alpen",
+      "Eawag",
+      "Alplakes",
+      "Wasser"
+    ],
+    "fr": [
+      "lac",
+      "baignade",
+      "température",
+      "Alpes",
+      "Eawag",
+      "Alplakes",
+      "eau"
+    ],
+    "it": [
+      "lago",
+      "balneazione",
+      "temperatura",
+      "Alpi",
+      "Eawag",
+      "Alplakes",
+      "acqua"
+    ],
+    "sv": [
+      "sjö",
+      "bad",
+      "temperatur",
+      "Alperna",
+      "Eawag",
+      "Alplakes",
+      "vatten"
+    ],
+    "no": [
+      "sjø",
+      "bading",
+      "temperatur",
+      "Alpene",
+      "Eawag",
+      "Alplakes",
+      "vann"
+    ],
+    "es": [
+      "lago",
+      "baño",
+      "temperatura",
+      "Alpes",
+      "Eawag",
+      "Alplakes",
+      "agua"
+    ],
+    "da": [
+      "sø",
+      "badning",
+      "temperatur",
+      "Alperne",
+      "Eawag",
+      "Alplakes",
+      "vand"
+    ],
+    "pl": [
+      "jezioro",
+      "kąpiel",
+      "temperatura",
+      "Alpy",
+      "Eawag",
+      "Alplakes",
+      "woda"
+    ],
+    "ru": [
+      "озеро",
+      "купание",
+      "температура",
+      "Альпы",
+      "Eawag",
+      "Alplakes",
+      "вода"
+    ],
+    "ko": [
+      "호수",
+      "수영",
+      "수온",
+      "알프스",
+      "Eawag",
+      "Alplakes",
+      "물"
+    ],
+    "ar": [
+      "بحيرة",
+      "سباحة",
+      "درجة حرارة",
+      "الألب",
+      "Eawag",
+      "Alplakes",
+      "ماء"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Remco Bosshard"
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "remcobosshard"
+      }
+    }
+  },
+  "source": "https://github.com/orangeframe-ch/homey-alpine-lakes",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getLakes": {
+      "method": "GET",
+      "path": "/lakes"
+    },
+    "getNearbyLakes": {
+      "method": "GET",
+      "path": "/nearby-lakes"
+    },
+    "getLocation": {
+      "method": "GET",
+      "path": "/location"
+    },
+    "postForceUpdate": {
+      "method": "POST",
+      "path": "/force-update"
+    },
+    "getPrimary": {
+      "method": "GET",
+      "path": "/primary"
+    },
+    "postPrimary": {
+      "method": "POST",
+      "path": "/primary"
+    },
+    "postDeviceShore": {
+      "method": "POST",
+      "path": "/device-shore"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Any lake became swimmable",
+          "nl": "Een meer is geschikt om te zwemmen",
+          "de": "Ein See wurde badetauglich",
+          "fr": "Un lac est devenu baignable",
+          "it": "Un lago è diventato balneabile",
+          "sv": "En sjö blev badbar",
+          "no": "En sjø ble badbar",
+          "es": "Un lago apto para baño",
+          "da": "En sø blev badevenlig",
+          "pl": "Jezioro nadaje się do kąpieli",
+          "ru": "Озеро стало пригодным для купания",
+          "ko": "호수가 수영 가능해짐",
+          "ar": "أصبحت إحدى البحيرات صالحة للسباحة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 19.1
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "id": "any_lake_swimmable"
+      },
+      {
+        "title": {
+          "en": "Primary lake became swimmable",
+          "nl": "Hoofdmeer geschikt om te zwemmen",
+          "de": "Hauptsee wurde badetauglich",
+          "fr": "Lac principal devenu baignable",
+          "it": "Lago principale diventato balneabile",
+          "sv": "Primära sjön blev badbar",
+          "no": "Primærsjøen ble badbar",
+          "es": "Lago principal apto para baño",
+          "da": "Primære sø blev badevenlig",
+          "pl": "Główne jezioro nadaje się do kąpieli",
+          "ru": "Основное озеро стало пригодным для купания",
+          "ko": "주요 호수 수영 가능",
+          "ar": "أصبحت البحيرة الأساسية صالحة للسباحة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 19.1
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "id": "primary_became_swimmable"
+      },
+      {
+        "title": {
+          "en": "Primary lake dropped below threshold",
+          "nl": "Hoofdmeer onder drempel gezakt",
+          "de": "Hauptsee unter Schwelle gefallen",
+          "fr": "Lac principal est passé sous le seuil",
+          "it": "Lago principale sceso sotto la soglia",
+          "sv": "Primära sjön sjönk under tröskeln",
+          "no": "Primærsjøen falt under terskelen",
+          "es": "Lago principal bajó del umbral",
+          "da": "Primære sø faldt under tærsklen",
+          "pl": "Główne jezioro spadło poniżej progu",
+          "ru": "Основное озеро ниже порога",
+          "ko": "주요 호수 임계값 이하",
+          "ar": "هبطت البحيرة الأساسية تحت العتبة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 17.2
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "id": "primary_dropped_below"
+      },
+      {
+        "title": {
+          "en": "Primary lake temperature changed",
+          "nl": "Temperatuur hoofdmeer gewijzigd",
+          "de": "Temperatur des Hauptsees geändert",
+          "fr": "Température du lac principal modifiée",
+          "it": "Temperatura del lago principale cambiata",
+          "sv": "Temperatur för primära sjön ändrad",
+          "no": "Temperatur for primærsjøen endret",
+          "es": "Temperatura del lago principal cambiada",
+          "da": "Temperatur for primære sø ændret",
+          "pl": "Temperatura głównego jeziora zmieniona",
+          "ru": "Температура основного озера изменилась",
+          "ko": "주요 호수 수온 변화",
+          "ar": "تغيرت درجة حرارة البحيرة الأساسية"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 18.4
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "title": {
+              "en": "Change (°C)"
+            },
+            "example": 0.3
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "id": "primary_temperature_changed"
+      },
+      {
+        "id": "temperature_changed",
+        "title": {
+          "en": "Temperature changed",
+          "nl": "Temperatuur gewijzigd",
+          "de": "Temperatur geändert",
+          "fr": "Température modifiée",
+          "it": "Temperatura cambiata",
+          "sv": "Temperatur ändrad",
+          "no": "Temperatur endret",
+          "es": "Temperatura cambiada",
+          "da": "Temperatur ændret",
+          "pl": "Temperatura zmieniona",
+          "ru": "Температура изменилась",
+          "ko": "수온 변화",
+          "ar": "تغيرت درجة الحرارة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 18.4
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "title": {
+              "en": "Change (°C)"
+            },
+            "example": 0.3
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          }
+        ]
+      },
+      {
+        "id": "became_swimmable",
+        "title": {
+          "en": "Lake became swimmable",
+          "nl": "Meer geschikt om te zwemmen",
+          "de": "See wurde badetauglich",
+          "fr": "Lac devenu baignable",
+          "it": "Lago diventato balneabile",
+          "sv": "Sjön blev badbar",
+          "no": "Sjøen ble badbar",
+          "es": "Lago apto para baño",
+          "da": "Søen blev badevenlig",
+          "pl": "Jezioro nadaje się do kąpieli",
+          "ru": "Озеро стало пригодным для купания",
+          "ko": "호수 수영 가능",
+          "ar": "أصبحت البحيرة صالحة للسباحة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 19.1
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          }
+        ]
+      },
+      {
+        "id": "dropped_below",
+        "title": {
+          "en": "Lake dropped below threshold",
+          "nl": "Meer onder drempel gezakt",
+          "de": "See unter Schwelle gefallen",
+          "fr": "Lac est passé sous le seuil",
+          "it": "Lago sceso sotto la soglia",
+          "sv": "Sjön sjönk under tröskeln",
+          "no": "Sjøen falt under terskelen",
+          "es": "Lago bajó del umbral",
+          "da": "Søen faldt under tærsklen",
+          "pl": "Jezioro spadło poniżej progu",
+          "ru": "Озеро ниже порога",
+          "ko": "호수 임계값 이하",
+          "ar": "هبطت البحيرة تحت العتبة"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)"
+            },
+            "example": 17.5
+          },
+          {
+            "name": "lake_name",
+            "type": "string",
+            "title": {
+              "en": "Lake"
+            },
+            "example": "Lake Geneva"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "temperature_above",
+        "title": {
+          "en": "Temperature is above !{{|not}} [[temperature]] °C",
+          "nl": "Temperatuur is !{{|niet}} hoger dan [[temperature]] °C",
+          "de": "Temperatur ist !{{|nicht}} über [[temperature]] °C",
+          "fr": "Température est !{{|n'est pas}} au-dessus de [[temperature]] °C",
+          "it": "Temperatura è !{{|non}} sopra [[temperature]] °C",
+          "sv": "Temperatur är !{{|inte}} över [[temperature]] °C",
+          "no": "Temperatur er !{{|ikke}} over [[temperature]] °C",
+          "es": "Temperatura está !{{|no}} sobre [[temperature]] °C",
+          "da": "Temperatur er !{{|ikke}} over [[temperature]] °C",
+          "pl": "Temperatura jest !{{|nie}} powyżej [[temperature]] °C",
+          "ru": "Температура !{{|не}} выше [[temperature]] °C",
+          "ko": "수온이 [[temperature]] °C !{{초과|이하}}",
+          "ar": "درجة الحرارة !{{|ليست}} فوق [[temperature]] °C"
+        },
+        "titleFormatted": {
+          "en": "Temperature is above [[temperature]] °C",
+          "nl": "Temperatuur is hoger dan [[temperature]] °C",
+          "de": "Temperatur ist über [[temperature]] °C",
+          "fr": "Température est au-dessus de [[temperature]] °C",
+          "it": "Temperatura è sopra [[temperature]] °C",
+          "sv": "Temperatur är över [[temperature]] °C",
+          "no": "Temperatur er over [[temperature]] °C",
+          "es": "Temperatura está sobre [[temperature]] °C",
+          "da": "Temperatur er over [[temperature]] °C",
+          "pl": "Temperatura jest powyżej [[temperature]] °C",
+          "ru": "Температура выше [[temperature]] °C",
+          "ko": "수온이 [[temperature]] °C 초과",
+          "ar": "درجة الحرارة فوق [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 0,
+            "max": 35,
+            "step": 0.5,
+            "placeholder": {
+              "en": "18"
+            }
+          }
+        ]
+      },
+      {
+        "id": "temperature_below",
+        "title": {
+          "en": "Temperature is !{{|not}} below [[temperature]] °C",
+          "nl": "Temperatuur is !{{|niet}} lager dan [[temperature]] °C",
+          "de": "Temperatur ist !{{|nicht}} unter [[temperature]] °C",
+          "fr": "Température est !{{|n'est pas}} en dessous de [[temperature]] °C",
+          "it": "Temperatura è !{{|non}} sotto [[temperature]] °C",
+          "sv": "Temperatur är !{{|inte}} under [[temperature]] °C",
+          "no": "Temperatur er !{{|ikke}} under [[temperature]] °C",
+          "es": "Temperatura está !{{|no}} bajo [[temperature]] °C",
+          "da": "Temperatur er !{{|ikke}} under [[temperature]] °C",
+          "pl": "Temperatura jest !{{|nie}} poniżej [[temperature]] °C",
+          "ru": "Температура !{{|не}} ниже [[temperature]] °C",
+          "ko": "수온이 [[temperature]] °C !{{미만|이상}}",
+          "ar": "درجة الحرارة !{{|ليست}} تحت [[temperature]] °C"
+        },
+        "titleFormatted": {
+          "en": "Temperature is below [[temperature]] °C",
+          "nl": "Temperatuur is lager dan [[temperature]] °C",
+          "de": "Temperatur ist unter [[temperature]] °C",
+          "fr": "Température est en dessous de [[temperature]] °C",
+          "it": "Temperatura è sotto [[temperature]] °C",
+          "sv": "Temperatur är under [[temperature]] °C",
+          "no": "Temperatur er under [[temperature]] °C",
+          "es": "Temperatura está bajo [[temperature]] °C",
+          "da": "Temperatur er under [[temperature]] °C",
+          "pl": "Temperatura jest poniżej [[temperature]] °C",
+          "ru": "Температура ниже [[temperature]] °C",
+          "ko": "수온이 [[temperature]] °C 미만",
+          "ar": "درجة الحرارة تحت [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 0,
+            "max": 35,
+            "step": 0.5,
+            "placeholder": {
+              "en": "10"
+            }
+          }
+        ]
+      },
+      {
+        "id": "is_swimmable",
+        "title": {
+          "en": "Lake is !{{|not}} swimmable",
+          "nl": "Meer is !{{|niet}} geschikt om te zwemmen",
+          "de": "See ist !{{|nicht}} badetauglich",
+          "fr": "Lac est !{{|n'est pas}} baignable",
+          "it": "Lago è !{{|non}} balneabile",
+          "sv": "Sjön är !{{|inte}} badbar",
+          "no": "Sjøen er !{{|ikke}} badbar",
+          "es": "Lago es !{{|no}} apto para baño",
+          "da": "Søen er !{{|ikke}} badevenlig",
+          "pl": "Jezioro jest !{{|nie}} nadaje się do kąpieli",
+          "ru": "Озеро !{{|не}} пригодно для купания",
+          "ko": "호수가 수영 !{{가능|불가}}",
+          "ar": "البحيرة !{{|ليست}} صالحة للسباحة"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh_now",
+        "title": {
+          "en": "Refresh lake data",
+          "nl": "Vernieuw meerdata",
+          "de": "Daten aktualisieren",
+          "fr": "Actualiser les données",
+          "it": "Aggiorna dati lago",
+          "sv": "Uppdatera sjödata",
+          "no": "Oppdater sjødata",
+          "es": "Actualizar datos del lago",
+          "da": "Opdater søens data",
+          "pl": "Odśwież dane jeziora",
+          "ru": "Обновить данные озера",
+          "ko": "호수 데이터 새로고침",
+          "ar": "تحديث بيانات البحيرة"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lake-monitor"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Lake",
+        "nl": "Meer",
+        "de": "See",
+        "fr": "Lac",
+        "it": "Lago",
+        "sv": "Sjö",
+        "no": "Sjø",
+        "es": "Lago",
+        "da": "Sø",
+        "pl": "Jezioro",
+        "ru": "Озеро",
+        "ko": "호수",
+        "ar": "بحيرة"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_water_temperature",
+        "lake_swimmable",
+        "measure_water_current",
+        "lake_name",
+        "lake_last_update",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Above threshold",
+            "nl": "Boven drempel",
+            "de": "Über Schwelle",
+            "fr": "Au-dessus du seuil",
+            "it": "Sopra soglia",
+            "sv": "Över tröskel",
+            "no": "Over terskel",
+            "es": "Sobre umbral",
+            "da": "Over tærskel",
+            "pl": "Powyżej progu"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/lake-monitor/assets/images/small.png",
+        "large": "/drivers/lake-monitor/assets/images/large.png",
+        "xlarge": "/drivers/lake-monitor/assets/images/xlarge.png"
+      },
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Threshold",
+            "nl": "Drempel",
+            "de": "Schwelle",
+            "fr": "Seuil",
+            "it": "Soglia",
+            "sv": "Tröskel",
+            "no": "Terskel",
+            "es": "Umbral",
+            "da": "Tærskel",
+            "pl": "Próg"
+          },
+          "children": [
+            {
+              "id": "swimmable_threshold_c",
+              "type": "number",
+              "label": {
+                "en": "Swimmable threshold",
+                "nl": "Drempel zwemmen",
+                "de": "Badetauglich-Schwelle",
+                "fr": "Seuil de baignade",
+                "it": "Soglia balneabile",
+                "sv": "Badtröskel",
+                "no": "Badeterskel",
+                "es": "Umbral apto para baño",
+                "da": "Badetærskel",
+                "pl": "Próg kąpieli"
+              },
+              "hint": {
+                "en": "Temperature at which the lake is considered swimmable (°C)",
+                "nl": "Temperatuur waarbij het meer geschikt is om te zwemmen (°C)",
+                "de": "Temperatur, ab der der See als badetauglich gilt (°C)",
+                "fr": "Température à partir de laquelle le lac est considéré baignable (°C)",
+                "it": "Temperatura oltre la quale il lago è considerato balneabile (°C)",
+                "sv": "Temperatur vid vilken sjön anses badbar (°C)",
+                "no": "Temperatur sjøen anses badbar (°C)",
+                "es": "Temperatura a la que el lago se considera apto para baño (°C)",
+                "da": "Temperatur hvor søen anses for badevenlig (°C)",
+                "pl": "Temperatura, przy której jezioro nadaje się do kąpieli (°C)"
+              },
+              "value": 18,
+              "min": 5,
+              "max": 28,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Query",
+            "nl": "Opvragen",
+            "de": "Abfrage",
+            "fr": "Requête",
+            "it": "Richiesta",
+            "sv": "Förfrågan",
+            "no": "Forespørsel",
+            "es": "Consulta",
+            "da": "Forespørgsel",
+            "pl": "Zapytanie"
+          },
+          "children": [
+            {
+              "id": "depth_m",
+              "type": "number",
+              "label": {
+                "en": "Depth (m)",
+                "nl": "Diepte (m)",
+                "de": "Tiefe (m)",
+                "fr": "Profondeur (m)",
+                "it": "Profondità (m)",
+                "sv": "Djup (m)",
+                "no": "Dybde (m)",
+                "es": "Profundidad (m)",
+                "da": "Dybde (m)",
+                "pl": "Głębokość (m)"
+              },
+              "hint": {
+                "en": "Depth in metres for temperature reading. 1 m = swimming temperature",
+                "nl": "Diepte in meter voor temperatuurmeting. 1 m = zwemtemperatuur",
+                "de": "Tiefe in Metern für Temperaturmessung. 1 m = Badetemperatur",
+                "fr": "Profondeur en mètres pour la mesure. 1 m = température de baignade",
+                "it": "Profondità in metri per la misura. 1 m = temperatura di balneazione",
+                "sv": "Djup i meter för mätning. 1 m = badtemperatur",
+                "no": "Dybde i meter for måling. 1 m = badetemperatur",
+                "es": "Profundidad en metros para la medición. 1 m = temperatura de baño",
+                "da": "Dybde i meter for måling. 1 m = badetemperatur",
+                "pl": "Głębokość w metrach dla pomiaru. 1 m = temperatura kąpieli"
+              },
+              "value": 1,
+              "min": 0,
+              "max": 50
+            }
+          ]
+        }
+      ],
+      "pair": [
+        {
+          "id": "select_lake"
+        }
+      ],
+      "id": "lake-monitor"
+    }
+  ],
+  "widgets": {
+    "lake-temperature": {
+      "name": {
+        "en": "Lake Temperature",
+        "nl": "Watertemperatuur",
+        "de": "Seetemperatur",
+        "fr": "Température du lac",
+        "it": "Temperatura del lago",
+        "sv": "Sjötemperatur",
+        "no": "Sjøtemperatur",
+        "es": "Temperatura del lago",
+        "da": "Søtemperatur",
+        "pl": "Temperatura jeziora",
+        "ru": "Температура озера",
+        "ko": "호수 수온",
+        "ar": "درجة حرارة البحيرة"
+      },
+      "height": "100%",
+      "settings": [
+        {
+          "id": "theme",
+          "type": "dropdown",
+          "title": {
+            "en": "Theme",
+            "nl": "Thema",
+            "de": "Design",
+            "fr": "Thème",
+            "it": "Tema",
+            "sv": "Tema",
+            "no": "Tema",
+            "es": "Tema",
+            "da": "Tema",
+            "pl": "Motyw"
+          },
+          "value": "auto",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "light",
+              "title": {
+                "en": "Light"
+              }
+            },
+            {
+              "id": "dark",
+              "title": {
+                "en": "Dark"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getOverview": {
+          "method": "GET",
+          "path": "/overview"
+        },
+        "getLayer": {
+          "method": "GET",
+          "path": "/layer"
+        }
+      },
+      "id": "lake-temperature"
+    }
+  },
+  "capabilities": {
+    "lake_last_update": {
+      "type": "string",
+      "title": {
+        "en": "Last update",
+        "nl": "Laatste update",
+        "de": "Letzte Aktualisierung",
+        "fr": "Dernière mise à jour",
+        "it": "Ultimo aggiornamento",
+        "sv": "Senast uppdaterad",
+        "no": "Sist oppdatert",
+        "es": "Última actualización",
+        "da": "Sidst opdateret",
+        "pl": "Ostatnia aktualizacja",
+        "ru": "Последнее обновление",
+        "ko": "최근 업데이트",
+        "ar": "آخر تحديث"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/time.svg"
+    },
+    "lake_name": {
+      "type": "string",
+      "title": {
+        "en": "Lake",
+        "nl": "Meer",
+        "de": "See",
+        "fr": "Lac",
+        "it": "Lago",
+        "sv": "Sjö",
+        "no": "Sjø",
+        "es": "Lago",
+        "da": "Sø",
+        "pl": "Jezioro",
+        "ru": "Озеро",
+        "ko": "호수",
+        "ar": "بحيرة"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/lake-name.svg"
+    },
+    "lake_swimmable": {
+      "type": "boolean",
+      "title": {
+        "en": "Swimmable",
+        "nl": "Geschikt om te zwemmen",
+        "de": "Badetauglich",
+        "fr": "Baignade possible",
+        "it": "Balneabile",
+        "sv": "Badvänlig",
+        "no": "Badevennlig",
+        "es": "Apto para baño",
+        "da": "Badevenlig",
+        "pl": "Nadaje się do kąpieli",
+        "ru": "Пригодно для купания",
+        "ko": "수영 가능",
+        "ar": "صالح للسباحة"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/swimmable.svg"
+    },
+    "measure_water_current": {
+      "type": "number",
+      "title": {
+        "en": "Current speed",
+        "nl": "Stroomsnelheid",
+        "de": "Strömungsgeschwindigkeit",
+        "fr": "Vitesse du courant",
+        "it": "Velocità corrente",
+        "sv": "Strömhastighet",
+        "no": "Strømhastighet",
+        "es": "Velocidad de corriente",
+        "da": "Strømhastighed",
+        "pl": "Prędkość prądu",
+        "ru": "Скорость течения",
+        "ko": "흐름 속도",
+        "ar": "سرعة التيار"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "m/s"
+      },
+      "decimals": 2,
+      "icon": "/assets/water-current.svg"
+    },
+    "measure_water_temperature": {
+      "type": "number",
+      "title": {
+        "en": "Water temperature",
+        "nl": "Watertemperatuur",
+        "de": "Wassertemperatur",
+        "fr": "Température de l'eau",
+        "it": "Temperatura acqua",
+        "sv": "Vattentemperatur",
+        "no": "Vanntemperatur",
+        "es": "Temperatura del agua",
+        "da": "Vandtemperatur",
+        "pl": "Temperatura wody",
+        "ru": "Температура воды",
+        "ko": "수온",
+        "ar": "درجة حرارة الماء"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "units": {
+        "en": "°C"
+      },
+      "decimals": 1,
+      "icon": "/assets/water-temperature.svg"
+    }
+  }
+}

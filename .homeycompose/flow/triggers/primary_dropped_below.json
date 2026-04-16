@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Primary lake dropped below threshold",
+    "nl": "Hoofdmeer onder drempel gezakt",
+    "de": "Hauptsee unter Schwelle gefallen",
+    "fr": "Lac principal est passé sous le seuil",
+    "it": "Lago principale sceso sotto la soglia",
+    "sv": "Primära sjön sjönk under tröskeln",
+    "no": "Primærsjøen falt under terskelen",
+    "es": "Lago principal bajó del umbral",
+    "da": "Primære sø faldt under tærsklen",
+    "pl": "Główne jezioro spadło poniżej progu",
+    "ru": "Основное озеро ниже порога",
+    "ko": "주요 호수 임계값 이하",
+    "ar": "هبطت البحيرة الأساسية تحت العتبة"
+  },
+  "tokens": [
+    { "name": "temperature", "type": "number", "title": { "en": "Temperature (°C)" }, "example": 17.2 },
+    { "name": "lake_name", "type": "string", "title": { "en": "Lake" }, "example": "Lake Geneva" }
+  ]
+}

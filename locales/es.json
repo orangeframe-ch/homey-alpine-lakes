@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "title": "Lagos alpinos",
+    "paired": "Lagos vinculados",
+    "empty": "Aún no hay lagos vinculados. Añade un dispositivo para empezar.",
+    "refresh": "Actualizar",
+    "swimmable": "Apto para baño",
+    "cold": "Frío",
+    "threshold": "Umbral",
+    "disclaimer": "Las temperaturas proceden de simulaciones científicas y son orientativas — consulta siempre las indicaciones de seguridad locales antes de bañarte."
+  }
+}

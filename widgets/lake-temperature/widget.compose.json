@@ -1,0 +1,46 @@
+{
+  "name": {
+    "en": "Lake Temperature",
+    "nl": "Watertemperatuur",
+    "de": "Seetemperatur",
+    "fr": "Température du lac",
+    "it": "Temperatura del lago",
+    "sv": "Sjötemperatur",
+    "no": "Sjøtemperatur",
+    "es": "Temperatura del lago",
+    "da": "Søtemperatur",
+    "pl": "Temperatura jeziora",
+    "ru": "Температура озера",
+    "ko": "호수 수온",
+    "ar": "درجة حرارة البحيرة"
+  },
+  "height": "100%",
+  "settings": [
+    {
+      "id": "theme",
+      "type": "dropdown",
+      "title": {
+        "en": "Theme",
+        "nl": "Thema",
+        "de": "Design",
+        "fr": "Thème",
+        "it": "Tema",
+        "sv": "Tema",
+        "no": "Tema",
+        "es": "Tema",
+        "da": "Tema",
+        "pl": "Motyw"
+      },
+      "value": "auto",
+      "values": [
+        { "id": "auto",  "title": { "en": "Auto" } },
+        { "id": "light", "title": { "en": "Light" } },
+        { "id": "dark",  "title": { "en": "Dark" } }
+      ]
+    }
+  ],
+  "api": {
+    "getOverview": { "method": "GET", "path": "/overview" },
+    "getLayer":    { "method": "GET", "path": "/layer" }
+  }
+}

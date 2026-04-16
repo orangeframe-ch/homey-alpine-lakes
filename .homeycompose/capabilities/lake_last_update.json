@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last update",
+    "nl": "Laatste update",
+    "de": "Letzte Aktualisierung",
+    "fr": "Dernière mise à jour",
+    "it": "Ultimo aggiornamento",
+    "sv": "Senast uppdaterad",
+    "no": "Sist oppdatert",
+    "es": "Última actualización",
+    "da": "Sidst opdateret",
+    "pl": "Ostatnia aktualizacja",
+    "ru": "Последнее обновление",
+    "ko": "최근 업데이트",
+    "ar": "آخر تحديث"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/time.svg"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Current speed",
+    "nl": "Stroomsnelheid",
+    "de": "Strömungsgeschwindigkeit",
+    "fr": "Vitesse du courant",
+    "it": "Velocità corrente",
+    "sv": "Strömhastighet",
+    "no": "Strømhastighet",
+    "es": "Velocidad de corriente",
+    "da": "Strømhastighed",
+    "pl": "Prędkość prądu",
+    "ru": "Скорость течения",
+    "ko": "흐름 속도",
+    "ar": "سرعة التيار"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "units": { "en": "m/s" },
+  "decimals": 2,
+  "icon": "/assets/water-current.svg"
+}

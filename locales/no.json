@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "title": "Alpesjøer",
+    "paired": "Tilkoblede sjøer",
+    "empty": "Ingen tilkoblede sjøer ennå. Legg til en enhet for å begynne.",
+    "refresh": "Oppdater",
+    "swimmable": "Badbar",
+    "cold": "Kald",
+    "threshold": "Terskel",
+    "disclaimer": "Temperaturene kommer fra vitenskapelige simuleringer og er veiledende — sjekk alltid lokale sikkerhetsanvisninger før bading."
+  }
+}

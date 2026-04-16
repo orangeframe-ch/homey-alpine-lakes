@@ -1,0 +1,151 @@
+{
+  "name": {
+    "en": "Lake",
+    "nl": "Meer",
+    "de": "See",
+    "fr": "Lac",
+    "it": "Lago",
+    "sv": "Sjö",
+    "no": "Sjø",
+    "es": "Lago",
+    "da": "Sø",
+    "pl": "Jezioro",
+    "ru": "Озеро",
+    "ko": "호수",
+    "ar": "بحيرة"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_water_temperature",
+    "lake_swimmable",
+    "measure_water_current",
+    "lake_name",
+    "lake_last_update",
+    "alarm_generic"
+  ],
+  "capabilitiesOptions": {
+    "alarm_generic": {
+      "title": {
+        "en": "Above threshold",
+        "nl": "Boven drempel",
+        "de": "Über Schwelle",
+        "fr": "Au-dessus du seuil",
+        "it": "Sopra soglia",
+        "sv": "Över tröskel",
+        "no": "Over terskel",
+        "es": "Sobre umbral",
+        "da": "Over tærskel",
+        "pl": "Powyżej progu"
+      }
+    }
+  },
+  "images": {
+    "small": "/drivers/lake-monitor/assets/images/small.png",
+    "large": "/drivers/lake-monitor/assets/images/large.png",
+    "xlarge": "/drivers/lake-monitor/assets/images/xlarge.png"
+  },
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Threshold",
+        "nl": "Drempel",
+        "de": "Schwelle",
+        "fr": "Seuil",
+        "it": "Soglia",
+        "sv": "Tröskel",
+        "no": "Terskel",
+        "es": "Umbral",
+        "da": "Tærskel",
+        "pl": "Próg"
+      },
+      "children": [
+        {
+          "id": "swimmable_threshold_c",
+          "type": "number",
+          "label": {
+            "en": "Swimmable threshold",
+            "nl": "Drempel zwemmen",
+            "de": "Badetauglich-Schwelle",
+            "fr": "Seuil de baignade",
+            "it": "Soglia balneabile",
+            "sv": "Badtröskel",
+            "no": "Badeterskel",
+            "es": "Umbral apto para baño",
+            "da": "Badetærskel",
+            "pl": "Próg kąpieli"
+          },
+          "hint": {
+            "en": "Temperature at which the lake is considered swimmable (°C)",
+            "nl": "Temperatuur waarbij het meer geschikt is om te zwemmen (°C)",
+            "de": "Temperatur, ab der der See als badetauglich gilt (°C)",
+            "fr": "Température à partir de laquelle le lac est considéré baignable (°C)",
+            "it": "Temperatura oltre la quale il lago è considerato balneabile (°C)",
+            "sv": "Temperatur vid vilken sjön anses badbar (°C)",
+            "no": "Temperatur sjøen anses badbar (°C)",
+            "es": "Temperatura a la que el lago se considera apto para baño (°C)",
+            "da": "Temperatur hvor søen anses for badevenlig (°C)",
+            "pl": "Temperatura, przy której jezioro nadaje się do kąpieli (°C)"
+          },
+          "value": 18,
+          "min": 5,
+          "max": 28,
+          "units": "°C"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Query",
+        "nl": "Opvragen",
+        "de": "Abfrage",
+        "fr": "Requête",
+        "it": "Richiesta",
+        "sv": "Förfrågan",
+        "no": "Forespørsel",
+        "es": "Consulta",
+        "da": "Forespørgsel",
+        "pl": "Zapytanie"
+      },
+      "children": [
+        {
+          "id": "depth_m",
+          "type": "number",
+          "label": {
+            "en": "Depth (m)",
+            "nl": "Diepte (m)",
+            "de": "Tiefe (m)",
+            "fr": "Profondeur (m)",
+            "it": "Profondità (m)",
+            "sv": "Djup (m)",
+            "no": "Dybde (m)",
+            "es": "Profundidad (m)",
+            "da": "Dybde (m)",
+            "pl": "Głębokość (m)"
+          },
+          "hint": {
+            "en": "Depth in metres for temperature reading. 1 m = swimming temperature",
+            "nl": "Diepte in meter voor temperatuurmeting. 1 m = zwemtemperatuur",
+            "de": "Tiefe in Metern für Temperaturmessung. 1 m = Badetemperatur",
+            "fr": "Profondeur en mètres pour la mesure. 1 m = température de baignade",
+            "it": "Profondità in metri per la misura. 1 m = temperatura di balneazione",
+            "sv": "Djup i meter för mätning. 1 m = badtemperatur",
+            "no": "Dybde i meter for måling. 1 m = badetemperatur",
+            "es": "Profundidad en metros para la medición. 1 m = temperatura de baño",
+            "da": "Dybde i meter for måling. 1 m = badetemperatur",
+            "pl": "Głębokość w metrach dla pomiaru. 1 m = temperatura kąpieli"
+          },
+          "value": 1,
+          "min": 0,
+          "max": 50
+        }
+      ]
+    }
+  ],
+  "pair": [
+    {
+      "id": "select_lake"
+    }
+  ]
+}

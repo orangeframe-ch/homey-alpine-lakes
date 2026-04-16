@@ -1,0 +1,23 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Swimmable",
+    "nl": "Geschikt om te zwemmen",
+    "de": "Badetauglich",
+    "fr": "Baignade possible",
+    "it": "Balneabile",
+    "sv": "Badvänlig",
+    "no": "Badevennlig",
+    "es": "Apto para baño",
+    "da": "Badevenlig",
+    "pl": "Nadaje się do kąpieli",
+    "ru": "Пригодно для купания",
+    "ko": "수영 가능",
+    "ar": "صالح للسباحة"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/swimmable.svg"
+}

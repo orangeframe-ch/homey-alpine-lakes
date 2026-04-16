@@ -1,0 +1,3 @@
+Tieni traccia della temperatura dell'acqua di oltre 80 laghi sulle Alpi — Svizzera, Francia, Italia, Austria, Germania e Slovenia. Ricevi notifiche quando il tuo lago preferito diventa balneabile, quando si raffredda, o quando la temperatura varia in modo significativo durante la giornata.
+
+Basato sulle simulazioni scientifiche dei laghi di Eawag (Alplakes). Nessun account, nessun abbonamento, nessuna dipendenza dal cloud. Associa un dispositivo per lago, imposta la tua soglia di balneazione e lascia che i tuoi flow facciano il resto. Le temperature sono dati di simulazione indicativi — consulta sempre le avvertenze di sicurezza locali prima di fare il bagno.

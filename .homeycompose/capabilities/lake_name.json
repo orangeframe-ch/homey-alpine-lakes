@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Lake",
+    "nl": "Meer",
+    "de": "See",
+    "fr": "Lac",
+    "it": "Lago",
+    "sv": "Sjö",
+    "no": "Sjø",
+    "es": "Lago",
+    "da": "Sø",
+    "pl": "Jezioro",
+    "ru": "Озеро",
+    "ko": "호수",
+    "ar": "بحيرة"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/lake-name.svg"
+}

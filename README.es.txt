@@ -1,0 +1,3 @@
+Sigue la temperatura del agua de más de 80 lagos en los Alpes — Suiza, Francia, Italia, Austria, Alemania y Eslovenia. Recibe avisos cuando tu lago favorito sea apto para el baño, cuando se enfríe o cuando la temperatura varíe de forma notable a lo largo del día.
+
+Basado en las simulaciones científicas de lagos de Eawag (Alplakes). Sin cuenta, sin suscripción, sin dependencia de la nube. Vincula un dispositivo por lago, define tu umbral de baño y deja que tus flujos hagan el resto. Las temperaturas son datos de simulación orientativos — consulta siempre las indicaciones de seguridad locales antes de bañarte.

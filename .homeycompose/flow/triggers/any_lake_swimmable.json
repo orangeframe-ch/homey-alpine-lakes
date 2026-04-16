@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Any lake became swimmable",
+    "nl": "Een meer is geschikt om te zwemmen",
+    "de": "Ein See wurde badetauglich",
+    "fr": "Un lac est devenu baignable",
+    "it": "Un lago è diventato balneabile",
+    "sv": "En sjö blev badbar",
+    "no": "En sjø ble badbar",
+    "es": "Un lago apto para baño",
+    "da": "En sø blev badevenlig",
+    "pl": "Jezioro nadaje się do kąpieli",
+    "ru": "Озеро стало пригодным для купания",
+    "ko": "호수가 수영 가능해짐",
+    "ar": "أصبحت إحدى البحيرات صالحة للسباحة"
+  },
+  "tokens": [
+    { "name": "temperature", "type": "number", "title": { "en": "Temperature (°C)" }, "example": 19.1 },
+    { "name": "lake_name", "type": "string", "title": { "en": "Lake" }, "example": "Lake Geneva" }
+  ]
+}

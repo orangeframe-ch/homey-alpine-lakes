@@ -1,0 +1,22 @@
+{
+  "title": {
+    "en": "Primary lake temperature changed",
+    "nl": "Temperatuur hoofdmeer gewijzigd",
+    "de": "Temperatur des Hauptsees geändert",
+    "fr": "Température du lac principal modifiée",
+    "it": "Temperatura del lago principale cambiata",
+    "sv": "Temperatur för primära sjön ändrad",
+    "no": "Temperatur for primærsjøen endret",
+    "es": "Temperatura del lago principal cambiada",
+    "da": "Temperatur for primære sø ændret",
+    "pl": "Temperatura głównego jeziora zmieniona",
+    "ru": "Температура основного озера изменилась",
+    "ko": "주요 호수 수온 변화",
+    "ar": "تغيرت درجة حرارة البحيرة الأساسية"
+  },
+  "tokens": [
+    { "name": "temperature", "type": "number", "title": { "en": "Temperature (°C)" }, "example": 18.4 },
+    { "name": "delta", "type": "number", "title": { "en": "Change (°C)" }, "example": 0.3 },
+    { "name": "lake_name", "type": "string", "title": { "en": "Lake" }, "example": "Lake Geneva" }
+  ]
+}

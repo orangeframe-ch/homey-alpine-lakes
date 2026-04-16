@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "title": "Alpenmeren",
+    "paired": "Gekoppelde meren",
+    "empty": "Nog geen meren gekoppeld. Koppel een apparaat voor een dashboardtegel.",
+    "refresh": "Nu vernieuwen",
+    "swimmable": "Zwembaar",
+    "cold": "Koud",
+    "threshold": "Drempel",
+    "shore": "Oever",
+    "shoreCentre": "Midden van het meer",
+    "primary": {
+      "title": "Hoofdmeer",
+      "enable": "Volg een hoofdmeer zonder apparaat te koppelen",
+      "mode": "Bron",
+      "mode.auto": "Automatisch (dichtst bij Homey-locatie)",
+      "mode.slug": "Kies uit catalogus",
+      "mode.coords": "Coördinaten",
+      "lake": "Meer",
+      "lat": "Breedtegraad",
+      "lon": "Lengtegraad",
+      "threshold": "Zwemdrempel (°C)",
+      "depth": "Diepte (m)",
+      "save": "Opslaan",
+      "inactive": "Hoofdbewaking uitgeschakeld"
+    },
+    "disclaimer": "De temperaturen komen uit wetenschappelijke simulaties en zijn indicatief — raadpleeg altijd lokale veiligheidsinformatie voordat je gaat zwemmen."
+  }
+}

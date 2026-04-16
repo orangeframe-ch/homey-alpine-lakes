@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "title": "Alpsjöar",
+    "paired": "Parade sjöar",
+    "empty": "Inga sjöar parade än. Lägg till en enhet för att börja.",
+    "refresh": "Uppdatera",
+    "swimmable": "Badbar",
+    "cold": "Kall",
+    "threshold": "Tröskel",
+    "disclaimer": "Temperaturerna kommer från vetenskapliga simuleringar och är vägledande — kontrollera alltid lokala säkerhetsanvisningar före bad."
+  }
+}

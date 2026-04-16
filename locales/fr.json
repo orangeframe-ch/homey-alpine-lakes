@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "title": "Lacs alpins",
+    "paired": "Lacs appairés",
+    "empty": "Aucun lac appairé. Appairez un appareil pour une tuile sur le tableau de bord.",
+    "refresh": "Actualiser maintenant",
+    "swimmable": "Baignade possible",
+    "cold": "Froid",
+    "threshold": "Seuil",
+    "shore": "Rive",
+    "shoreCentre": "Centre du lac",
+    "primary": {
+      "title": "Lac principal",
+      "enable": "Suivre un lac principal sans appairer d appareil",
+      "mode": "Source",
+      "mode.auto": "Automatique (le plus proche du Homey)",
+      "mode.slug": "Choisir dans le catalogue",
+      "mode.coords": "Coordonnées",
+      "lake": "Lac",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "threshold": "Seuil de baignade (°C)",
+      "depth": "Profondeur (m)",
+      "save": "Enregistrer",
+      "inactive": "Suivi principal désactivé"
+    },
+    "disclaimer": "Les températures proviennent de simulations scientifiques et sont indicatives — consultez toujours les consignes de sécurité locales avant de vous baigner."
+  }
+}

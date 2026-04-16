@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden; position: fixed;
+    }
+    body { background: #ffffff; color: #1f2933; transition: background .2s, color .2s; }
+    body.dark { background: #0d1420; color: #e8eef5; }
+
+    .widget {
+      position: fixed; inset: 0;
+    }
+
+    .header {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+      padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .top-overlay {
+      position: absolute; left: 0; right: 0; top: 0; height: 46px;
+      background: rgba(245,245,245,0.82);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 2; pointer-events: none;
+    }
+    body.dark .top-overlay { background: rgba(41,49,57,0.82); }
+    .lake-name {
+      flex: 1; min-width: 0;
+      font-size: 22px; font-weight: 700; opacity: 1;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      cursor: pointer;
+    }
+    .lake-name.switchable::after {
+      content: ' ›';
+      opacity: 0.5;
+      font-weight: 400;
+    }
+    .source-btn {
+      position: absolute; top: 54px; right: 12px; z-index: 4;
+      font-size: 14px; color: #1f2933; background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.08); border-radius: 999px;
+      height: 26px; min-width: 42px; padding: 0 10px;
+      font-family: inherit; cursor: pointer; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      letter-spacing: 2px; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    body.dark .source-btn { background: rgba(20,30,45,0.85); color: #e8eef5; border-color: rgba(255,255,255,0.15); }
+    .source-btn:hover { background: rgba(255,255,255,0.95); }
+    body.dark .source-btn:hover { background: rgba(30,40,55,0.95); }
+
+    .picker {
+      position: absolute; inset: 0; z-index: 10;
+      background: #ffffff; color: #1f2933;
+      display: none; flex-direction: column;
+    }
+    body.dark .picker { background: #0d1420; color: #e8eef5; }
+    .picker.open { display: flex; }
+    .picker-header {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 14px; border-bottom: 1px solid rgba(127,127,127,0.2);
+      font-weight: 600; font-size: 14px;
+    }
+    .picker-back {
+      background: transparent; border: none; color: inherit;
+      font-size: 20px; cursor: pointer; padding: 0 4px;
+    }
+    .picker-list { flex: 1; overflow: auto; }
+    .picker-item {
+      padding: 12px 16px; border-bottom: 1px solid rgba(127,127,127,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-size: 14px;
+    }
+    .picker-item:hover { background: rgba(127,127,127,0.08); }
+    .picker-item.selected { background: rgba(14,127,184,0.12); color: #0E7FB8; font-weight: 600; }
+    body.dark .picker-item.selected { color: #5cc3e5; }
+    .picker-item .sub { font-size: 11px; opacity: 0.6; }
+
+    .temp-inline { display: flex; align-items: center; gap: 5px; color: #0E7FB8; }
+    body.dark .temp-inline { color: #5cc3e5; }
+    .temp-icon { width: 30px; height: 30px; flex: 0 0 auto; }
+    .temp { font-size: 26px; font-weight: 700; line-height: 1; }
+    .unit { font-size: 12px; opacity: 0.75; align-self: flex-end; padding-bottom: 2px; }
+
+    .map-wrap {
+      position: absolute; inset: 0;
+      overflow: hidden;
+      background: #e7eef7;
+    }
+    body.dark .map-wrap { background: #0f1720; }
+    canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+
+    .placeholder {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 16px;
+      font-size: 12px; color: #555;
+      background: rgba(255,255,255,0.6);
+    }
+    body.dark .placeholder { color: #bcd1e5; background: rgba(20,30,45,0.6); }
+
+    .bottom-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 42px;
+      background: rgba(245,245,245,0.82);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 2; pointer-events: none;
+    }
+    body.dark .bottom-overlay { background: rgba(41,49,57,0.82); }
+
+    .legend-wrap {
+      position: absolute; left: 10px; right: 10px; bottom: 22px;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px;
+      color: #1f2933;
+      z-index: 3;
+      pointer-events: none;
+    }
+    body.dark .legend-wrap { color: #e8eef5; }
+    .legend-bar {
+      flex: 1; height: 6px; border-radius: 3px;
+      background: linear-gradient(to right,
+        #1e3a8a 0%, #2b6cb0 18%, #34a0b5 30%, #3cb371 50%, #e8c72f 70%, #e27c3c 85%, #c0392b 100%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .attribution {
+      position: absolute; left: 0; right: 0; bottom: 2px;
+      font-size: 8.5px; text-align: center; opacity: 0.7; z-index: 3;
+      color: #333;
+      pointer-events: none;
+    }
+    body.dark .attribution { color: #c5d3e0; }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="map-wrap">
+      <canvas id="map"></canvas>
+      <div class="placeholder" id="placeholder">Loading…</div>
+      <div class="top-overlay"></div>
+      <div class="bottom-overlay"></div>
+      <div class="legend-wrap" id="legendWrap" style="display:none;">
+        <span>5°</span>
+        <div class="legend-bar"></div>
+        <span>28°</span>
+      </div>
+      <div class="attribution" id="attribution"></div>
+    </div>
+
+    <div class="header" id="header">
+      <div class="lake-name" id="lakeName">—</div>
+      <div class="temp-inline">
+        <svg class="temp-icon" viewBox="0 0 960 960" aria-hidden="true" focusable="false">
+          <rect x="420" y="80" width="120" height="540" rx="60" fill="none" stroke="currentColor" stroke-width="60"/>
+          <circle cx="480" cy="720" r="140" fill="currentColor"/>
+          <rect x="450" y="320" width="60" height="400" fill="currentColor"/>
+          <path d="M140 600 Q290 540 440 600 Q590 660 740 600 Q820 568 900 600"
+                stroke="currentColor" stroke-width="48" fill="none" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+        <span class="temp" id="temp">—</span>
+        <span class="unit">°C</span>
+      </div>
+    </div>
+
+    <div class="picker" id="picker">
+      <div class="picker-header">
+        <button class="picker-back" id="pickerBack" aria-label="Back">‹</button>
+        <span>Select lake</span>
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Temperature palette ----
+    const TEMP_STOPS = [
+      { t: 5,  c: [30, 58, 138] },
+      { t: 10, c: [43, 108, 176] },
+      { t: 14, c: [52, 160, 181] },
+      { t: 18, c: [60, 179, 113] },
+      { t: 22, c: [232, 199, 47] },
+      { t: 25, c: [226, 124, 60] },
+      { t: 28, c: [192, 57, 43] }
+    ];
+    function tempColor(t) {
+      if (t == null || isNaN(t)) return null;
+      if (t <= TEMP_STOPS[0].t) return TEMP_STOPS[0].c;
+      if (t >= TEMP_STOPS[TEMP_STOPS.length - 1].t) return TEMP_STOPS[TEMP_STOPS.length - 1].c;
+      for (let i = 0; i < TEMP_STOPS.length - 1; i++) {
+        const a = TEMP_STOPS[i], b = TEMP_STOPS[i + 1];
+        if (t >= a.t && t <= b.t) {
+          const f = (t - a.t) / (b.t - a.t);
+          return [
+            Math.round(a.c[0] + (b.c[0] - a.c[0]) * f),
+            Math.round(a.c[1] + (b.c[1] - a.c[1]) * f),
+            Math.round(a.c[2] + (b.c[2] - a.c[2]) * f),
+          ];
+        }
+      }
+      return [180, 180, 180];
+    }
+
+    // ---- Web Mercator tile math ----
+    const TILE = 256;
+    function lonToX(lon, z) { return (lon + 180) / 360 * Math.pow(2, z); }
+    function latToY(lat, z) {
+      const s = Math.sin(lat * Math.PI / 180);
+      return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * Math.pow(2, z);
+    }
+
+    function chooseZoom(bbox, canvasW, canvasH) {
+      // Pick the highest zoom at which the bbox still fits the canvas
+      // with minimal padding so the lake almost fills the frame.
+      for (let z = 15; z >= 5; z--) {
+        const x0 = lonToX(bbox.minLng, z);
+        const x1 = lonToX(bbox.maxLng, z);
+        const y0 = latToY(bbox.maxLat, z);
+        const y1 = latToY(bbox.minLat, z);
+        const wPx = Math.abs(x1 - x0) * TILE;
+        const hPx = Math.abs(y1 - y0) * TILE;
+        if (wPx <= canvasW * 0.98 && hPx <= canvasH * 0.98) return z;
+      }
+      return 5;
+    }
+
+    function bboxAroundPoint(lat, lon, rKm) {
+      const dLat = rKm / 111.32;
+      const dLon = rKm / (111.32 * Math.cos(lat * Math.PI / 180));
+      return { minLat: lat - dLat, maxLat: lat + dLat, minLng: lon - dLon, maxLng: lon + dLon };
+    }
+
+    function bboxFor(src, layer) {
+      // If a focus point is set (shore selected or custom coords), always
+      // zoom to a local area around it regardless of lake size.
+      if (src && src.hasFocus && src.focus) {
+        return bboxAroundPoint(src.focus[0], src.focus[1], 2.5);
+      }
+      if (layer && layer.lat) {
+        let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+        for (let i = 0; i < layer.lat.length; i++) {
+          for (let j = 0; j < layer.lat[i].length; j++) {
+            const la = layer.lat[i][j], lo = layer.lng[i][j];
+            if (la == null || lo == null) continue;
+            if (la < minLat) minLat = la;
+            if (la > maxLat) maxLat = la;
+            if (lo < minLng) minLng = lo;
+            if (lo > maxLng) maxLng = lo;
+          }
+        }
+        if (isFinite(minLat)) {
+          const padLat = 0.01 * (maxLat - minLat);
+          const padLng = 0.01 * (maxLng - minLng);
+          return { minLat: minLat - padLat, maxLat: maxLat + padLat, minLng: minLng - padLng, maxLng: maxLng + padLng };
+        }
+      }
+      // Simstrat 1D fallback: tight area around the centroid.
+      if (!src || !src.centroid) return null;
+      return bboxAroundPoint(src.centroid[0], src.centroid[1], 2.5);
+    }
+
+    function swisstopoTileUrl(z, x, y) {
+      // Grayscale, label-light topo — minimalistic.
+      const s = (x + y) % 10;
+      return `https://wmts${s}.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/${z}/${x}/${y}.png`;
+    }
+    function minimalTileUrl(z, x, y) {
+      // CartoDB Positron — clean greyscale, minimal labels, free (OSM data).
+      const sub = 'abcd'[(x + y) % 4];
+      return `https://${sub}.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`;
+    }
+
+    function attributionFor(country) {
+      if (country === 'CH') return '© swisstopo · © CARTO · © OSM · Eawag Alplakes';
+      return '© CARTO · © OpenStreetMap · Eawag Alplakes';
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    // Reserve strips at top (header bar) and bottom (legend bar) so
+    // the lake is never drawn underneath them.
+    const TOP_SAFE = 46;
+    const BOTTOM_SAFE = 42;
+
+    async function drawBasemap(ctx, bbox, canvasW, canvasH, country) {
+      const effectiveH = Math.max(100, canvasH - TOP_SAFE - BOTTOM_SAFE);
+      const z = chooseZoom(bbox, canvasW, effectiveH);
+
+      const x0 = lonToX(bbox.minLng, z);
+      const x1 = lonToX(bbox.maxLng, z);
+      const y0 = latToY(bbox.maxLat, z);
+      const y1 = latToY(bbox.minLat, z);
+
+      const midX = (x0 + x1) / 2;
+      const midY = (y0 + y1) / 2;
+
+      // Map centered within the area between the two overlays.
+      const mapCenterY = TOP_SAFE + effectiveH / 2;
+
+      const project = (lon, lat) => {
+        const tx = lonToX(lon, z);
+        const ty = latToY(lat, z);
+        return [ (tx - midX) * TILE + canvasW / 2, (ty - midY) * TILE + mapCenterY ];
+      };
+
+      const topLeftTX  = midX - canvasW  / (2 * TILE);
+      const topLeftTY  = midY - mapCenterY / TILE;
+      const botRightTX = midX + canvasW  / (2 * TILE);
+      const botRightTY = midY + (canvasH - mapCenterY) / TILE;
+
+      const txMin = Math.floor(topLeftTX);
+      const txMax = Math.floor(botRightTX);
+      const tyMin = Math.floor(topLeftTY);
+      const tyMax = Math.floor(botRightTY);
+
+      // Load base (minimal CartoDB) + (optional) swisstopo overlay in parallel.
+      const baseUrl = minimalTileUrl;
+      const overlayUrl = country === 'CH' ? swisstopoTileUrl : null;
+
+      const tileCoords = [];
+      for (let tx = txMin; tx <= txMax; tx++) {
+        for (let ty = tyMin; ty <= tyMax; ty++) {
+          const max = Math.pow(2, z);
+          if (ty < 0 || ty >= max) continue;
+          const wrappedX = ((tx % max) + max) % max;
+          tileCoords.push({ tx, ty, wrappedX });
+        }
+      }
+
+      const basePromises = tileCoords.map(({ tx, ty, wrappedX }) =>
+        loadImage(baseUrl(z, wrappedX, ty)).then((img) => ({ img, tx, ty })));
+      const overlayPromises = overlayUrl
+        ? tileCoords.map(({ tx, ty, wrappedX }) =>
+            loadImage(overlayUrl(z, wrappedX, ty)).then((img) => ({ img, tx, ty })))
+        : null;
+
+      const baseTiles = await Promise.all(basePromises);
+      for (const { img, tx, ty } of baseTiles) {
+        if (!img) continue;
+        const px = (tx - midX) * TILE + canvasW / 2;
+        const py = (ty - midY) * TILE + mapCenterY;
+        ctx.drawImage(img, Math.floor(px), Math.floor(py), TILE, TILE);
+      }
+
+      if (overlayPromises) {
+        const overlayTiles = await Promise.all(overlayPromises);
+        for (const { img, tx, ty } of overlayTiles) {
+          if (!img) continue;
+          const px = (tx - midX) * TILE + canvasW / 2;
+          const py = (ty - midY) * TILE + mapCenterY;
+          ctx.drawImage(img, Math.floor(px), Math.floor(py), TILE, TILE);
+        }
+      }
+
+      return { z, project };
+    }
+
+    function drawHeatmapOverlay(ctx, layer, project /* canvasW, canvasH */) {
+      const latGrid = layer.lat;
+      const lngGrid = layer.lng;
+      const tempGrid = layer.variables && layer.variables.temperature && layer.variables.temperature.data;
+      if (!tempGrid) return;
+
+      const rows = latGrid.length;
+      const cols = latGrid[0] ? latGrid[0].length : 0;
+      if (rows < 2 || cols < 2) return;
+
+      // Project every grid corner once so adjacent cells share vertices
+      // exactly (no seams).
+      const xs = new Array(rows);
+      const ys = new Array(rows);
+      for (let i = 0; i < rows; i++) {
+        xs[i] = new Array(cols);
+        ys[i] = new Array(cols);
+        for (let j = 0; j < cols; j++) {
+          const la = latGrid[i][j], lo = lngGrid[i][j];
+          if (la == null || lo == null) { xs[i][j] = null; ys[i][j] = null; continue; }
+          const p = project(lo, la);
+          xs[i][j] = p[0]; ys[i][j] = p[1];
+        }
+      }
+
+      // Build a cell-validity mask. A cell (i,j) is water iff all four
+      // corners have projected coords and a non-null temperature.
+      const cellW = rows - 1, cellH = cols - 1;
+      const water = new Array(cellW);
+      for (let i = 0; i < cellW; i++) {
+        water[i] = new Array(cellH);
+        for (let j = 0; j < cellH; j++) {
+          water[i][j] = xs[i][j] != null && xs[i][j + 1] != null
+                     && xs[i + 1][j + 1] != null && xs[i + 1][j] != null
+                     && tempGrid[i][j] != null;
+        }
+      }
+
+      // Collect boundary edges (edges between a water cell and land/void).
+      // Each edge is a pair of corner-ids so we can stitch rings.
+      const pid = (i, j) => i * cols + j;
+      const edges = new Map(); // from → Set(to)
+      const addEdge = (a, b) => {
+        if (!edges.has(a)) edges.set(a, new Set());
+        if (!edges.has(b)) edges.set(b, new Set());
+        edges.get(a).add(b);
+        edges.get(b).add(a);
+      };
+      for (let i = 0; i < cellW; i++) {
+        for (let j = 0; j < cellH; j++) {
+          if (!water[i][j]) continue;
+          // Top neighbour cell (i-1, j)
+          if (i === 0 || !water[i - 1][j]) addEdge(pid(i, j), pid(i, j + 1));
+          // Bottom neighbour cell (i+1, j)
+          if (i + 1 >= cellW || !water[i + 1][j]) addEdge(pid(i + 1, j), pid(i + 1, j + 1));
+          // Left neighbour cell (i, j-1)
+          if (j === 0 || !water[i][j - 1]) addEdge(pid(i, j), pid(i + 1, j));
+          // Right neighbour cell (i, j+1)
+          if (j + 1 >= cellH || !water[i][j + 1]) addEdge(pid(i, j + 1), pid(i + 1, j + 1));
+        }
+      }
+
+      // Stitch edges into closed rings.
+      const rings = [];
+      const visited = new Set();
+      for (const start of edges.keys()) {
+        if (visited.has(start)) continue;
+        const ring = [start];
+        visited.add(start);
+        let prev = -1, cur = start;
+        while (true) {
+          const neighbours = edges.get(cur);
+          let next = -1;
+          for (const n of neighbours) {
+            if (n !== prev && !visited.has(n)) { next = n; break; }
+          }
+          if (next === -1) {
+            if (neighbours.has(start) && ring.length > 2) {
+              // close back to start
+            }
+            break;
+          }
+          ring.push(next);
+          visited.add(next);
+          prev = cur; cur = next;
+        }
+        if (ring.length > 2) rings.push(ring);
+      }
+
+      // Build a Path2D for the lake outline and smooth corners with
+      // quadratic curves through midpoints for a natural shoreline.
+      const outline = new Path2D();
+      const pointOf = (id) => {
+        const i = Math.floor(id / cols);
+        const j = id % cols;
+        return [xs[i][j], ys[i][j]];
+      };
+      for (const ring of rings) {
+        if (ring.length < 3) continue;
+        const pts = ring.map(pointOf).filter((p) => p[0] != null && p[1] != null);
+        if (pts.length < 3) continue;
+        // Midpoint-smoothing: start at the first midpoint, then quadratic
+        // curves through each vertex to the next midpoint.
+        const midX = (a, b) => (a[0] + b[0]) / 2;
+        const midY = (a, b) => (a[1] + b[1]) / 2;
+        const n = pts.length;
+        outline.moveTo(midX(pts[n - 1], pts[0]), midY(pts[n - 1], pts[0]));
+        for (let k = 0; k < n; k++) {
+          const p = pts[k];
+          const next = pts[(k + 1) % n];
+          outline.quadraticCurveTo(p[0], p[1], midX(p, next), midY(p, next));
+        }
+        outline.closePath();
+      }
+
+      // Clip all fills to the smoothed lake outline so cells can't
+      // spill past the shoreline.
+      ctx.save();
+      ctx.clip(outline);
+
+      const INFLATE = 0.6;
+      for (let i = 0; i < cellW; i++) {
+        for (let j = 0; j < cellH; j++) {
+          if (!water[i][j]) continue;
+          const t00 = tempGrid[i][j];
+          const t01 = tempGrid[i][j + 1];
+          const t11 = tempGrid[i + 1][j + 1];
+          const t10 = tempGrid[i + 1][j];
+          const valid = [t00, t01, t11, t10].filter((v) => v != null);
+          if (!valid.length) continue;
+          const avgT = valid.reduce((s, v) => s + v, 0) / valid.length;
+          const c = tempColor(avgT);
+
+          const cxp = (xs[i][j] + xs[i][j + 1] + xs[i + 1][j + 1] + xs[i + 1][j]) / 4;
+          const cyp = (ys[i][j] + ys[i][j + 1] + ys[i + 1][j + 1] + ys[i + 1][j]) / 4;
+          const inflate = (x, y) => {
+            const dx = x - cxp, dy = y - cyp;
+            const d = Math.sqrt(dx * dx + dy * dy) || 1;
+            return [x + (dx / d) * INFLATE, y + (dy / d) * INFLATE];
+          };
+          const p00 = inflate(xs[i][j],         ys[i][j]);
+          const p01 = inflate(xs[i][j + 1],     ys[i][j + 1]);
+          const p11 = inflate(xs[i + 1][j + 1], ys[i + 1][j + 1]);
+          const p10 = inflate(xs[i + 1][j],     ys[i + 1][j]);
+
+          const fill = `rgb(${c[0]},${c[1]},${c[2]})`;
+          ctx.fillStyle = fill;
+          ctx.strokeStyle = fill;
+          ctx.lineWidth = 1;
+          ctx.lineJoin = 'miter';
+          ctx.beginPath();
+          ctx.moveTo(p00[0], p00[1]);
+          ctx.lineTo(p01[0], p01[1]);
+          ctx.lineTo(p11[0], p11[1]);
+          ctx.lineTo(p10[0], p10[1]);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // Stroke the shoreline for a crisp edge.
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 1;
+      ctx.stroke(outline);
+      ctx.restore();
+    }
+
+    function drawMarker(ctx, project, src) {
+      if (!src || !src.centroid) return;
+      const [x, y] = project(src.centroid[1], src.centroid[0]);
+      const t = src.temperature;
+      const c = t != null ? tempColor(t) : [100, 100, 100];
+      const r = 18;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      if (t != null) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t.toFixed(1) + '°', x, y);
+      }
+    }
+
+    // ---- UI / state ----
+    let currentSources = [];
+    let currentSourceId = null;
+    let currentLayer = null;
+
+    function shortTime(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return hh + ':' + mm;
+      } catch (e) { return ''; }
+    }
+
+    function renderHeader(src) {
+      document.getElementById('lakeName').textContent = src.label || src.name || '—';
+      document.getElementById('temp').textContent = src.temperature != null ? src.temperature.toFixed(1) : '—';
+    }
+
+    function pickInitialSource(sources) {
+      if (currentSourceId && sources.some((s) => s.id === currentSourceId)) return;
+      if (sources.some((s) => s.id === 'primary')) currentSourceId = 'primary';
+      else if (sources.length) currentSourceId = sources[0].id;
+    }
+
+    function populateSourceSelect(sources) {
+      const label = document.getElementById('lakeName');
+      label.classList.toggle('switchable', sources.length > 1);
+    }
+
+    function openPicker() {
+      const list = document.getElementById('pickerList');
+      list.innerHTML = '';
+      currentSources.forEach((s) => {
+        const item = document.createElement('div');
+        item.className = 'picker-item' + (s.id === currentSourceId ? ' selected' : '');
+        const left = document.createElement('div');
+        const main = document.createElement('div');
+        main.textContent = (s.kind === 'primary' ? '⭐ ' : '') + s.name;
+        left.appendChild(main);
+        if (s.temperature != null) {
+          const sub = document.createElement('div');
+          sub.className = 'sub';
+          sub.textContent = s.temperature.toFixed(1) + ' °C';
+          left.appendChild(sub);
+        }
+        item.appendChild(left);
+        item.addEventListener('click', async () => {
+          currentSourceId = s.id;
+          document.getElementById('picker').classList.remove('open');
+          const src = findSource(currentSourceId);
+          renderHeader(src);
+          await fetchLayerForCurrent();
+          drawScene();
+        });
+        list.appendChild(item);
+      });
+      document.getElementById('picker').classList.add('open');
+    }
+
+    function closePicker() {
+      document.getElementById('picker').classList.remove('open');
+    }
+
+    function findSource(id) { return currentSources.find((s) => s.id === id) || currentSources[0]; }
+
+    async function drawScene() {
+      const canvas = document.getElementById('map');
+      const ctx = canvas.getContext('2d');
+      const wrap = canvas.parentElement;
+      const placeholder = document.getElementById('placeholder');
+      const legend = document.getElementById('legendWrap');
+      const attribution = document.getElementById('attribution');
+
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = wrap.clientWidth, cssH = wrap.clientHeight;
+      canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+      canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const src = findSource(currentSourceId);
+      if (!src) {
+        placeholder.textContent = 'Configure a primary lake in app settings or pair a device.';
+        placeholder.style.display = '';
+        legend.style.display = 'none';
+        return;
+      }
+
+      placeholder.style.display = '';
+      placeholder.textContent = 'Loading map…';
+
+      const bbox = bboxFor(src, currentLayer);
+      if (!bbox) {
+        placeholder.textContent = 'No location available.';
+        return;
+      }
+
+      const { project } = await drawBasemap(ctx, bbox, cssW, cssH, src.country);
+      placeholder.style.display = 'none';
+
+      if (src.is3d && currentLayer) {
+        drawHeatmapOverlay(ctx, currentLayer, project, cssW, cssH);
+        legend.style.display = '';
+      } else {
+        drawMarker(ctx, project, src);
+        legend.style.display = 'none';
+      }
+      attribution.textContent = attributionFor(src.country);
+    }
+
+    async function fetchLayerForCurrent() {
+      const src = findSource(currentSourceId);
+      if (!src || !src.is3d || !src.slug) { currentLayer = null; return; }
+      try {
+        const model = src.model || 'delft3d-flow';
+        const res = await Homey.api('GET', '/layer?slug=' + encodeURIComponent(src.slug) + '&model=' + encodeURIComponent(model));
+        currentLayer = (res && res.layer) ? res.layer : null;
+      } catch (e) {
+        currentLayer = null;
+      }
+    }
+
+    function sourcesSignature(list) {
+      return (list || []).map((s) => s.id).sort().join('|');
+    }
+    let lastSourcesSignature = '';
+
+    async function refreshOverview(opts) {
+      const forceLayer = !!(opts && opts.forceLayer);
+      try {
+        const data = await Homey.api('GET', '/overview');
+        const sources = (data && data.sources) || [];
+        const sig = sourcesSignature(sources);
+        const sourcesChanged = sig !== lastSourcesSignature;
+        currentSources = sources;
+        if (!currentSources.length) {
+          lastSourcesSignature = sig;
+          document.getElementById('lakeName').textContent = 'No lake configured';
+          document.getElementById('placeholder').textContent = 'Configure a primary lake or pair a device.';
+          document.getElementById('placeholder').style.display = '';
+          return;
+        }
+        const prevSourceId = currentSourceId;
+        pickInitialSource(currentSources);
+        populateSourceSelect(currentSources);
+        const src = findSource(currentSourceId);
+        renderHeader(src);
+        const needLayer = forceLayer || sourcesChanged || currentSourceId !== prevSourceId;
+        if (needLayer) {
+          await fetchLayerForCurrent();
+          drawScene();
+        }
+        lastSourcesSignature = sig;
+      } catch (e) { /* ignore */ }
+    }
+
+    function applyTheme(theme) {
+      const dark = theme === 'dark' ||
+        (theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.body.classList.toggle('dark', dark);
+    }
+
+    function onHomeyReady(Homey) {
+      const settings = (Homey.getSettings && Homey.getSettings()) || {};
+      applyTheme(settings.theme || 'auto');
+      document.getElementById('lakeName').addEventListener('click', () => {
+        if (currentSources.length > 1) openPicker();
+      });
+      document.getElementById('pickerBack').addEventListener('click', closePicker);
+      refreshOverview({ forceLayer: true });
+      // Cheap check every 30 s — picks up newly-paired devices quickly and
+      // re-fetches the heatmap only when the source list changed or the
+      // selected source was swapped.
+      setInterval(refreshOverview, 30 * 1000);
+      // Full layer refresh every 10 min so temperatures stay current even
+      // when no source changed.
+      setInterval(() => refreshOverview({ forceLayer: true }), 10 * 60 * 1000);
+      window.addEventListener('resize', drawScene);
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

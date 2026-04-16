@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 18px; color: #222; background: #fff; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: #0E7FB8; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid #ddd; }
+    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-size: 13px; color: #888; border-bottom: 2px solid transparent; }
+    .tab.active { color: #0E7FB8; border-bottom-color: #0E7FB8; font-weight: 600; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .lake-list { border: 1px solid #ddd; border-radius: 8px; max-height: 320px; overflow: auto; }
+    .lake { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .lake:last-child { border-bottom: none; }
+    .lake:hover { background: #f5fafd; }
+    .lake.selected { background: #e3f2fa; }
+    .lake .name { font-weight: 500; font-size: 14px; }
+    .lake .meta { font-size: 11px; color: #888; }
+    .country-group { padding: 6px 12px; background: #fafafa; font-size: 11px; color: #888; font-weight: 600; text-transform: uppercase; }
+    input[type=text], input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    button { width: 100%; padding: 12px; background: #0E7FB8; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .status { font-size: 12px; min-height: 18px; text-align: center; margin-top: 8px; color: #888; }
+    .status.error { color: #c0392b; }
+    .status.success { color: #1f7f3a; }
+    .empty { padding: 18px; text-align: center; color: #888; font-size: 13px; }
+    .search-box { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Select a lake</h2>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="nearby">Nearby</div>
+    <div class="tab" data-tab="browse">Browse</div>
+    <div class="tab" data-tab="coords">Coordinates</div>
+  </div>
+
+  <div class="pane active" id="pane-nearby">
+    <div id="nearby-list" class="lake-list"><div class="empty">Loading…</div></div>
+  </div>
+
+  <div class="pane" id="pane-browse">
+    <input type="text" id="search" class="search-box" placeholder="Search by name…">
+    <div id="browse-list" class="lake-list"></div>
+  </div>
+
+  <div class="pane" id="pane-coords">
+    <div class="row">
+      <input type="number" id="coord-lat" placeholder="Latitude" step="0.0001">
+      <input type="number" id="coord-lon" placeholder="Longitude" step="0.0001">
+    </div>
+    <div id="coord-result" class="lake-list" style="display:none;"></div>
+  </div>
+
+  <div id="shore-section" style="display:none; margin-top: 14px;">
+    <div style="font-size: 12px; font-weight: 600; color: #67768a; margin-bottom: 6px;">Shore (optional)</div>
+    <select id="shore-select" style="width:100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+      <option value="">Lake centre</option>
+    </select>
+    <div style="font-size: 11px; color: #888; margin-top: 4px;">Pair the same lake again with a different shore to monitor them side by side.</div>
+  </div>
+
+  <button id="continue-btn" disabled>Add lake</button>
+  <div id="status" class="status"></div>
+
+  <script type="application/javascript">
+    var selectedSlug = null;
+    var selectedLat = null;
+    var selectedLon = null;
+    var lang = 'en';
+    var catalog = [];
+
+    function $(id) { return document.getElementById(id); }
+    function setStatus(msg, cls) {
+      var el = $('status');
+      el.textContent = msg || '';
+      el.className = 'status' + (cls ? ' ' + cls : '');
+    }
+
+    function pickName(item) {
+      var names = item.names || {};
+      return names[lang] || names.en || (Object.values(names)[0]) || item.slug;
+    }
+
+    function clearSelection(scope) {
+      var nodes = document.querySelectorAll(scope + ' .lake.selected');
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove('selected');
+    }
+
+    function selectLakeRow(slug, lat, lon, scope) {
+      selectedSlug = slug;
+      selectedLat = (typeof lat === 'number' && !isNaN(lat)) ? lat : null;
+      selectedLon = (typeof lon === 'number' && !isNaN(lon)) ? lon : null;
+      $('continue-btn').disabled = false;
+      setStatus('');
+      clearSelection(scope || '');
+      renderShoreSection(slug);
+    }
+
+    function renderShoreSection(slug) {
+      var item = catalog.find(function (c) { return c.slug === slug; });
+      var section = $('shore-section');
+      var sel = $('shore-select');
+      sel.innerHTML = '';
+      var centre = document.createElement('option');
+      centre.value = '';
+      centre.textContent = 'Lake centre';
+      sel.appendChild(centre);
+      if (!item || !item.hasShores || !item.shores || !item.shores.length) {
+        section.style.display = 'none';
+        return;
+      }
+      item.shores.forEach(function (s) {
+        var opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = (s.names && (s.names[lang] || s.names.en)) || s.id;
+        sel.appendChild(opt);
+      });
+      section.style.display = '';
+    }
+
+    function renderLakeRow(item, container, scope, extraLabel) {
+      var row = document.createElement('div');
+      row.className = 'lake';
+      var left = document.createElement('div');
+      var name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = pickName(item);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var parts = [];
+      if (item.country) parts.push(item.country);
+      if (item.distance_km != null) parts.push(item.distance_km + ' km');
+      if (extraLabel) parts.push(extraLabel);
+      meta.textContent = parts.join(' · ');
+      left.appendChild(name);
+      if (meta.textContent) left.appendChild(meta);
+      row.appendChild(left);
+      row.addEventListener('click', function () {
+        selectLakeRow(item.slug, null, null, scope);
+        row.classList.add('selected');
+      });
+      container.appendChild(row);
+    }
+
+    function loadNearby() {
+      Homey.emit('getNearby', {})
+        .then(function (data) {
+          var list = $('nearby-list');
+          list.innerHTML = '';
+          if (!data || !data.nearby || data.nearby.length === 0) {
+            list.innerHTML = '<div class="empty">No nearby lakes detected. Use Browse or Coordinates.</div>';
+            return;
+          }
+          data.nearby.forEach(function (item) { renderLakeRow(item, list, '#pane-nearby'); });
+        })
+        .catch(function () {
+          $('nearby-list').innerHTML = '<div class="empty">Could not detect nearby lakes.</div>';
+        });
+    }
+
+    function loadCatalog() {
+      Homey.emit('getCatalog', {})
+        .then(function (data) { catalog = data || []; renderBrowse(''); })
+        .catch(function () { $('browse-list').innerHTML = '<div class="empty">Could not load catalogue.</div>'; });
+    }
+
+    function renderBrowse(query) {
+      var list = $('browse-list');
+      list.innerHTML = '';
+      var q = (query || '').toLowerCase();
+      var byCountry = {};
+      catalog.forEach(function (item) {
+        var name = pickName(item).toLowerCase();
+        if (q && name.indexOf(q) === -1 && item.slug.indexOf(q) === -1) return;
+        if (!byCountry[item.country]) byCountry[item.country] = [];
+        byCountry[item.country].push(item);
+      });
+      var order = ['CH','IT','FR','AT','DE','SI'];
+      order.forEach(function (cc) {
+        if (!byCountry[cc]) return;
+        var hdr = document.createElement('div');
+        hdr.className = 'country-group';
+        hdr.textContent = cc;
+        list.appendChild(hdr);
+        byCountry[cc].sort(function (a, b) { return pickName(a).localeCompare(pickName(b)); });
+        byCountry[cc].forEach(function (item) { renderLakeRow(item, list, '#pane-browse'); });
+      });
+      if (!list.children.length) list.innerHTML = '<div class="empty">No matches.</div>';
+    }
+
+    function resolveCoords() {
+      var lat = parseFloat($('coord-lat').value);
+      var lon = parseFloat($('coord-lon').value);
+      var box = $('coord-result');
+      if (isNaN(lat) || isNaN(lon)) { box.style.display = 'none'; return; }
+      Homey.emit('resolveCoordinates', { lat: lat, lon: lon })
+        .then(function (item) {
+          box.style.display = '';
+          box.innerHTML = '';
+          renderLakeRow(item, box, '#pane-coords');
+          selectLakeRow(item.slug, lat, lon, '#pane-coords');
+          var rows = box.querySelectorAll('.lake');
+          if (rows.length) rows[0].classList.add('selected');
+        })
+        .catch(function (err) {
+          box.style.display = '';
+          box.innerHTML = '<div class="empty">' + ((err && err.message) || 'No supported lake at these coordinates') + '</div>';
+          selectedSlug = null;
+          $('continue-btn').disabled = true;
+        });
+    }
+
+    function activateTab(name) {
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i].dataset.tab === name);
+      var panes = document.querySelectorAll('.pane');
+      for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('active', panes[j].id === 'pane-' + name);
+      if (name === 'browse' && !catalog.length) loadCatalog();
+    }
+
+    function continueClick() {
+      if (!selectedSlug) return;
+      var btn = $('continue-btn');
+      btn.disabled = true;
+      setStatus('Adding…');
+      var shoreId = $('shore-select').value || null;
+      Homey.emit('buildDevice', { slug: selectedSlug, shoreId: shoreId, lat: selectedLat, lon: selectedLon, lang: lang })
+        .then(function (device) {
+          return Homey.createDevice(device);
+        })
+        .then(function () {
+          setStatus('Added', 'success');
+          setTimeout(function () { Homey.done(); }, 500);
+        })
+        .catch(function (err) {
+          setStatus((err && err.message) || 'Failed', 'error');
+          btn.disabled = false;
+        });
+    }
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (tab) { tab.addEventListener('click', function () { activateTab(tab.dataset.tab); }); })(tabs[i]);
+    }
+    $('continue-btn').addEventListener('click', continueClick);
+    $('search').addEventListener('input', function (e) { renderBrowse(e.target.value); });
+    $('coord-lat').addEventListener('change', resolveCoords);
+    $('coord-lon').addEventListener('change', resolveCoords);
+
+    try {
+      if (typeof Homey !== 'undefined' && typeof Homey.getLanguage === 'function') {
+        var maybePromise = Homey.getLanguage();
+        if (maybePromise && typeof maybePromise.then === 'function') {
+          maybePromise.then(function (l) { lang = l || 'en'; }).catch(function () {});
+        } else if (typeof maybePromise === 'string') {
+          lang = maybePromise || 'en';
+        }
+      }
+    } catch (e) { /* ignore */ }
+
+    // Load catalogue upfront so shore lookup works for all tabs.
+    loadCatalog();
+    loadNearby();
+  </script>
+</body>
+</html>

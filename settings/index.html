@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine Lakes</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #1f2933; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    h3 { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; color: #67768a; letter-spacing: 0.5px; }
+    .card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f3f6; }
+    .row:last-child { border-bottom: none; }
+    .row .label { font-size: 13px; color: #67768a; flex: 1; }
+    .row .value { font-size: 18px; font-weight: 600; color: #0E7FB8; }
+    .device { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f3f6; }
+    .device:last-child { border-bottom: none; }
+    .device .name { font-weight: 600; font-size: 14px; }
+    .device .meta { font-size: 11px; color: #67768a; }
+    .device .temp { font-size: 18px; font-weight: 600; color: #0E7FB8; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+    .badge.swim { background: #dff5e1; color: #1f7f3a; }
+    .badge.cold { background: #e7eef7; color: #38536e; }
+    .empty { color: #67768a; font-size: 13px; text-align: center; padding: 12px 0; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .field label { font-size: 12px; color: #67768a; font-weight: 600; }
+    select, input[type=number] { padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; background: #fff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .actions { margin: 8px 0 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    button { padding: 10px 14px; background: #0E7FB8; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #e7eef7; color: #1f2933; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .attribution { font-size: 11px; color: #67768a; line-height: 1.5; padding: 12px 16px; }
+    .disclaimer { font-size: 12px; color: #1f2933; background: #fff7e1; border: 1px solid #f0d78a; border-radius: 8px; padding: 10px 12px; margin: 8px 0 14px; line-height: 1.45; }
+    body.dark .disclaimer { background: #3a321e; border-color: #6b5a2e; color: #f3e4b5; }
+    .toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1f2933; }
+  </style>
+</head>
+<body>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+
+  <h2 id="title">Alpine Lakes</h2>
+
+  <div class="card">
+    <h3 id="primary-title">Primary lake</h3>
+    <div id="primary-display" class="row">
+      <div>
+        <div class="device"><span class="name" id="primary-name">—</span></div>
+        <div class="meta" id="primary-meta"></div>
+      </div>
+      <div>
+        <div class="temp" id="primary-temp">—</div>
+        <span class="badge cold" id="primary-badge">—</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="toggle"><input type="checkbox" id="primary-enabled" checked> <span id="lbl-primary-enabled">Monitor a primary lake without pairing a device</span></label>
+    </div>
+
+    <div id="primary-config">
+      <div class="field">
+        <label id="lbl-mode">Source</label>
+        <select id="primary-mode">
+          <option value="auto">Auto (nearest to Homey location)</option>
+          <option value="slug">Pick from catalogue</option>
+          <option value="coordinates">Coordinates</option>
+        </select>
+      </div>
+
+      <div class="field" id="field-slug" style="display:none;">
+        <label id="lbl-slug">Lake</label>
+        <select id="primary-slug"></select>
+      </div>
+
+      <div class="grid" id="field-coords" style="display:none;">
+        <div class="field"><label id="lbl-lat">Latitude</label><input type="number" id="primary-lat" step="0.0001" placeholder="46.45"></div>
+        <div class="field"><label id="lbl-lon">Longitude</label><input type="number" id="primary-lon" step="0.0001" placeholder="6.55"></div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label id="lbl-threshold">Swimmable threshold (°C)</label>
+          <input type="number" id="primary-threshold" min="5" max="28" step="0.5" value="18">
+        </div>
+        <div class="field">
+          <label id="lbl-depth">Depth (m)</label>
+          <input type="number" id="primary-depth" min="0" max="50" step="1" value="1">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="primary-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 id="paired-title">Paired lakes</h3>
+    <div id="paired"></div>
+  </div>
+
+  <div class="actions">
+    <button id="refresh-btn">Refresh now</button>
+  </div>
+
+  <div class="disclaimer" id="disclaimer"></div>
+
+  <div class="attribution">
+    Data: Eawag — Alplakes (alplakes.eawag.ch). Lake simulations by Eawag SURF.
+    Map tiles © OpenStreetMap contributors.
+  </div>
+
+  <script type="application/javascript">
+    function onHomeyReady(Homey) {
+      var catalog = [];
+      var lang = (typeof Homey.getLanguage === 'function') ? Homey.getLanguage() : 'en';
+      if (typeof lang !== 'string') lang = 'en';
+
+      function $(id) { return document.getElementById(id); }
+      function t(key, fallback) { var v = Homey.__(key); return (v && v !== key) ? v : fallback; }
+
+      $('title').textContent = t('settings.title', 'Alpine Lakes');
+      $('paired-title').textContent = t('settings.paired', 'Paired lakes');
+      $('primary-title').textContent = t('settings.primary.title', 'Primary lake');
+      $('refresh-btn').textContent = t('settings.refresh', 'Refresh now');
+      $('disclaimer').textContent = t('settings.disclaimer', 'Temperatures come from scientific simulations and are indicative — always check local safety notices before swimming.');
+      $('lbl-primary-enabled').textContent = t('settings.primary.enable', 'Monitor a primary lake without pairing a device');
+      $('lbl-mode').textContent = t('settings.primary.mode', 'Source');
+      $('lbl-slug').textContent = t('settings.primary.lake', 'Lake');
+      $('lbl-lat').textContent = t('settings.primary.lat', 'Latitude');
+      $('lbl-lon').textContent = t('settings.primary.lon', 'Longitude');
+      $('lbl-threshold').textContent = t('settings.primary.threshold', 'Swimmable threshold (°C)');
+      $('lbl-depth').textContent = t('settings.primary.depth', 'Depth (m)');
+      $('primary-save').textContent = t('settings.primary.save', 'Save');
+
+      var modeOpts = $('primary-mode').options;
+      modeOpts[0].text = t('settings.primary.mode.auto', 'Auto (nearest to Homey location)');
+      modeOpts[1].text = t('settings.primary.mode.slug', 'Pick from catalogue');
+      modeOpts[2].text = t('settings.primary.mode.coords', 'Coordinates');
+
+      function shortTime(iso) {
+        try {
+          var d = new Date(iso);
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mm = String(d.getMinutes()).padStart(2, '0');
+          return hh + ':' + mm;
+        } catch (e) { return ''; }
+      }
+
+      function renderPrimaryStatus(primary) {
+        if (!primary) {
+          $('primary-name').textContent = '—';
+          $('primary-meta').textContent = t('settings.primary.inactive', 'Primary monitoring disabled');
+          $('primary-temp').textContent = '—';
+          $('primary-badge').textContent = '';
+          $('primary-badge').className = 'badge cold';
+          return;
+        }
+        $('primary-name').textContent = primary.name || primary.slug;
+        $('primary-meta').textContent = t('settings.threshold', 'Threshold') + ' ' + primary.threshold_c + '°C' + (primary.time ? ' · ' + shortTime(primary.time) : '');
+        $('primary-temp').textContent = primary.temperature != null ? primary.temperature.toFixed(1) + ' °C' : '—';
+        var swim = primary.swimmable;
+        $('primary-badge').textContent = swim === null ? '—'
+          : swim ? t('settings.swimmable', 'Swimmable') : t('settings.cold', 'Cold');
+        $('primary-badge').className = 'badge ' + (swim ? 'swim' : 'cold');
+      }
+
+      function renderPaired(devices) {
+        var paired = $('paired');
+        paired.innerHTML = '';
+        if (!devices || !devices.length) {
+          var empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = t('settings.empty', 'No paired lakes yet. Pair a device for a dashboard tile.');
+          paired.appendChild(empty);
+          return;
+        }
+        devices.forEach(function (d) {
+          var wrapper = document.createElement('div');
+          wrapper.style.padding = '10px 0';
+          wrapper.style.borderBottom = '1px solid #f0f3f6';
+
+          var row = document.createElement('div');
+          row.className = 'device';
+          row.style.borderBottom = 'none';
+          row.style.padding = '0';
+          var left = document.createElement('div');
+          var name = document.createElement('div');
+          name.className = 'name'; name.textContent = d.name;
+          var meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = t('settings.threshold', 'Threshold') + ' ' + (d.threshold || 18) + '°C'
+            + (d.lastUpdate ? ' · ' + d.lastUpdate : '');
+          left.appendChild(name); left.appendChild(meta);
+          var right = document.createElement('div');
+          right.style.textAlign = 'right';
+          var temp = document.createElement('div');
+          temp.className = 'temp';
+          temp.textContent = (d.temperature != null ? d.temperature.toFixed(1) : '–') + ' °C';
+          var badge = document.createElement('span');
+          badge.className = 'badge ' + (d.swimmable ? 'swim' : 'cold');
+          badge.textContent = d.swimmable
+            ? t('settings.swimmable', 'Swimmable') : t('settings.cold', 'Cold');
+          right.appendChild(temp); right.appendChild(badge);
+          row.appendChild(left); row.appendChild(right);
+          wrapper.appendChild(row);
+
+          if (d.hasShores && d.shores && d.shores.length) {
+            var shoreRow = document.createElement('div');
+            shoreRow.style.display = 'flex';
+            shoreRow.style.gap = '8px';
+            shoreRow.style.alignItems = 'center';
+            shoreRow.style.marginTop = '8px';
+            var shoreLbl = document.createElement('span');
+            shoreLbl.style.fontSize = '12px';
+            shoreLbl.style.color = '#67768a';
+            shoreLbl.textContent = t('settings.shore', 'Shore');
+            var shoreSel = document.createElement('select');
+            shoreSel.style.flex = '1';
+            shoreSel.style.padding = '6px 8px';
+            shoreSel.style.border = '1px solid #d0d7de';
+            shoreSel.style.borderRadius = '6px';
+            shoreSel.style.fontSize = '13px';
+            var defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = t('settings.shoreCentre', 'Lake centre');
+            shoreSel.appendChild(defaultOpt);
+            d.shores.forEach(function (s) {
+              var opt = document.createElement('option');
+              opt.value = s.id;
+              opt.textContent = (s.names && (s.names[lang] || s.names.en)) || s.id;
+              if (s.id === d.shoreId) opt.selected = true;
+              shoreSel.appendChild(opt);
+            });
+            shoreSel.addEventListener('change', function () {
+              var val = shoreSel.value || null;
+              Homey.api('POST', '/device-shore', { deviceId: d.id, shoreId: val })
+                .then(function () { setTimeout(refresh, 600); })
+                .catch(function (err) { Homey.alert((err && err.message) || 'Save failed'); });
+            });
+            shoreRow.appendChild(shoreLbl);
+            shoreRow.appendChild(shoreSel);
+            wrapper.appendChild(shoreRow);
+          }
+
+          paired.appendChild(wrapper);
+        });
+      }
+
+      function refresh() {
+        Homey.api('GET', '/status').then(function (data) {
+          renderPrimaryStatus(data.primary);
+          renderPaired(data.devices || []);
+        }).catch(function () {});
+      }
+
+      function populateSlugSelect(selected) {
+        var sel = $('primary-slug');
+        sel.innerHTML = '';
+        var byCountry = {};
+        catalog.forEach(function (item) {
+          if (!byCountry[item.country]) byCountry[item.country] = [];
+          byCountry[item.country].push(item);
+        });
+        ['CH','IT','FR','AT','DE','SI'].forEach(function (cc) {
+          if (!byCountry[cc]) return;
+          var group = document.createElement('optgroup');
+          group.label = cc;
+          byCountry[cc].sort(function (a, b) {
+            var an = (a.names.en || a.slug), bn = (b.names.en || b.slug);
+            return an.localeCompare(bn);
+          });
+          byCountry[cc].forEach(function (item) {
+            var opt = document.createElement('option');
+            opt.value = item.slug;
+            opt.textContent = (item.names.en || item.slug);
+            if (item.slug === selected) opt.selected = true;
+            group.appendChild(opt);
+          });
+          sel.appendChild(group);
+        });
+      }
+
+      function applyMode(mode) {
+        $('field-slug').style.display = mode === 'slug' ? '' : 'none';
+        $('field-coords').style.display = mode === 'coordinates' ? '' : 'none';
+      }
+
+      function loadPrimary() {
+        Homey.api('GET', '/primary').then(function (data) {
+          var s = data.settings || {};
+          $('primary-enabled').checked = s.enabled !== false;
+          $('primary-mode').value = s.mode || 'auto';
+          $('primary-threshold').value = (s.threshold_c != null ? s.threshold_c : 18);
+          $('primary-depth').value = (s.depth_m != null ? s.depth_m : 1);
+          if (s.lat != null) $('primary-lat').value = s.lat;
+          if (s.lon != null) $('primary-lon').value = s.lon;
+          populateSlugSelect(s.slug);
+          applyMode(s.mode || 'auto');
+        }).catch(function () {});
+      }
+
+      function savePrimary() {
+        var btn = $('primary-save');
+        btn.disabled = true;
+        var payload = {
+          enabled: $('primary-enabled').checked,
+          mode: $('primary-mode').value,
+          slug: $('primary-mode').value === 'slug' ? $('primary-slug').value : null,
+          lat: $('primary-mode').value === 'coordinates' ? parseFloat($('primary-lat').value) : null,
+          lon: $('primary-mode').value === 'coordinates' ? parseFloat($('primary-lon').value) : null,
+          threshold_c: parseFloat($('primary-threshold').value),
+          depth_m: parseInt($('primary-depth').value, 10),
+        };
+        Homey.api('POST', '/primary', payload).then(function () {
+          btn.disabled = false;
+          refresh();
+        }).catch(function (err) {
+          btn.disabled = false;
+          Homey.alert((err && err.message) || 'Save failed');
+        });
+      }
+
+      Homey.api('GET', '/lakes').then(function (data) {
+        catalog = data || [];
+        loadPrimary();
+      }).catch(function () {});
+
+      $('primary-mode').addEventListener('change', function (e) { applyMode(e.target.value); });
+      $('primary-save').addEventListener('click', savePrimary);
+      $('refresh-btn').addEventListener('click', function () {
+        var btn = $('refresh-btn');
+        btn.disabled = true;
+        Homey.api('POST', '/force-update').then(function () {
+          setTimeout(function () { btn.disabled = false; refresh(); }, 1500);
+        }).catch(function () { btn.disabled = false; });
+      });
+
+      refresh();
+      setInterval(refresh, 15000);
+
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

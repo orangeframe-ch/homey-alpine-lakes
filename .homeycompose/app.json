@@ -1,0 +1,217 @@
+{
+  "id": "com.alpinelakes",
+  "version": "0.1.1",
+  "compatibility": ">=12.1.0",
+  "platforms": [
+    "local"
+  ],
+  "sdk": 3,
+  "brandColor": "#0E7FB8",
+  "homepage": "https://github.com/orangeframe-ch/homey-alpine-lakes",
+  "support": "https://github.com/orangeframe-ch/homey-alpine-lakes/issues",
+  "name": {
+    "en": "Alpine Lakes",
+    "nl": "Alpenmeren",
+    "de": "Alpenseen",
+    "fr": "Lacs alpins",
+    "it": "Laghi alpini",
+    "sv": "Alpsjöar",
+    "no": "Alpesjøer",
+    "es": "Lagos alpinos",
+    "da": "Alpesøer",
+    "pl": "Jeziora alpejskie",
+    "ru": "Альпийские озёра",
+    "ko": "알프스 호수",
+    "ar": "بحيرات الألب"
+  },
+  "description": {
+    "en": "Live lake temperatures and swim conditions across the Alps, powered by Eawag simulations",
+    "nl": "Actuele watertemperaturen en zwemcondities in de Alpen, op basis van Eawag-simulaties",
+    "de": "Aktuelle Seetemperaturen und Badebedingungen im Alpenraum, basierend auf Eawag-Simulationen",
+    "fr": "Températures et conditions de baignade en direct dans les lacs alpins, basées sur les simulations Eawag",
+    "it": "Temperature dei laghi e condizioni di balneazione sulle Alpi, basate sulle simulazioni Eawag",
+    "sv": "Aktuella sjötemperaturer och badförhållanden i Alperna, baserat på Eawag-simuleringar",
+    "no": "Aktuelle sjøtemperaturer og badeforhold i Alpene, basert på Eawag-simuleringer",
+    "es": "Temperaturas y condiciones de baño en directo en los lagos alpinos, con simulaciones Eawag",
+    "da": "Aktuelle søtemperaturer og badeforhold i Alperne, baseret på Eawag-simuleringer",
+    "pl": "Temperatury jezior i warunki kąpielowe w Alpach, na podstawie symulacji Eawag",
+    "ru": "Актуальные температуры озёр и условия купания в Альпах на основе симуляций Eawag",
+    "ko": "Eawag 시뮬레이션 기반 알프스 호수의 실시간 수온과 수영 조건",
+    "ar": "درجات حرارة بحيرات الألب وظروف السباحة المباشرة، استنادًا إلى محاكاة Eawag"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [
+    "homey:manager:geolocation"
+  ],
+  "tags": {
+    "en": [
+      "lake",
+      "swim",
+      "temperature",
+      "Alps",
+      "Eawag",
+      "Alplakes",
+      "water"
+    ],
+    "nl": [
+      "meer",
+      "zwemmen",
+      "temperatuur",
+      "Alpen",
+      "Eawag",
+      "Alplakes",
+      "water"
+    ],
+    "de": [
+      "See",
+      "baden",
+      "Temperatur",
+      "Alpen",
+      "Eawag",
+      "Alplakes",
+      "Wasser"
+    ],
+    "fr": [
+      "lac",
+      "baignade",
+      "température",
+      "Alpes",
+      "Eawag",
+      "Alplakes",
+      "eau"
+    ],
+    "it": [
+      "lago",
+      "balneazione",
+      "temperatura",
+      "Alpi",
+      "Eawag",
+      "Alplakes",
+      "acqua"
+    ],
+    "sv": [
+      "sjö",
+      "bad",
+      "temperatur",
+      "Alperna",
+      "Eawag",
+      "Alplakes",
+      "vatten"
+    ],
+    "no": [
+      "sjø",
+      "bading",
+      "temperatur",
+      "Alpene",
+      "Eawag",
+      "Alplakes",
+      "vann"
+    ],
+    "es": [
+      "lago",
+      "baño",
+      "temperatura",
+      "Alpes",
+      "Eawag",
+      "Alplakes",
+      "agua"
+    ],
+    "da": [
+      "sø",
+      "badning",
+      "temperatur",
+      "Alperne",
+      "Eawag",
+      "Alplakes",
+      "vand"
+    ],
+    "pl": [
+      "jezioro",
+      "kąpiel",
+      "temperatura",
+      "Alpy",
+      "Eawag",
+      "Alplakes",
+      "woda"
+    ],
+    "ru": [
+      "озеро",
+      "купание",
+      "температура",
+      "Альпы",
+      "Eawag",
+      "Alplakes",
+      "вода"
+    ],
+    "ko": [
+      "호수",
+      "수영",
+      "수온",
+      "알프스",
+      "Eawag",
+      "Alplakes",
+      "물"
+    ],
+    "ar": [
+      "بحيرة",
+      "سباحة",
+      "درجة حرارة",
+      "الألب",
+      "Eawag",
+      "Alplakes",
+      "ماء"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Remco Bosshard"
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "remcobosshard"
+      }
+    }
+  },
+  "source": "https://github.com/orangeframe-ch/homey-alpine-lakes",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getLakes": {
+      "method": "GET",
+      "path": "/lakes"
+    },
+    "getNearbyLakes": {
+      "method": "GET",
+      "path": "/nearby-lakes"
+    },
+    "getLocation": {
+      "method": "GET",
+      "path": "/location"
+    },
+    "postForceUpdate": {
+      "method": "POST",
+      "path": "/force-update"
+    },
+    "getPrimary": {
+      "method": "GET",
+      "path": "/primary"
+    },
+    "postPrimary": {
+      "method": "POST",
+      "path": "/primary"
+    },
+    "postDeviceShore": {
+      "method": "POST",
+      "path": "/device-shore"
+    }
+  }
+}
